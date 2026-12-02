@@ -17,6 +17,7 @@ import {
 import { toast } from "sonner";
 import CountdownDisplay from "@/components/ui/countdown-display";
 import { getPosterThumbnailUrl } from "@/lib/tmdb-image";
+import MediaImage from "@/components/media-image";
 
 interface CardProps {
   media: TMDBMedia;
@@ -163,9 +164,10 @@ export default function Card({
         />
 
         {/* Poster image */}
-        <img
+        <MediaImage
           src={posterPath}
           alt={media.title || media.name}
+          fallbackType={media.media_type === "tv" ? "tv" : "movie"}
           className="h-full w-full object-cover transition-transform duration-500 md:group-hover:scale-105"
           loading="lazy"
           decoding="async"

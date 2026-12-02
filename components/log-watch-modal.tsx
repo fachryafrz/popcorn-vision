@@ -14,6 +14,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import MediaImage from "@/components/media-image";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -315,13 +316,17 @@ export default function LogWatchModal({
         <form onSubmit={handleSubmit} className="mt-4 space-y-5">
           <div className="flex items-start gap-4 rounded-2xl border border-zinc-900 bg-zinc-900/10 p-3.5">
             <div className="h-16 w-12 shrink-0 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
-              {posterPath ? (
-                <img
-                  src={`https://image.tmdb.org/t/p/w92${posterPath}`}
-                  alt={title}
-                  className="h-full w-full object-cover"
-                />
-              ) : null}
+              <MediaImage
+                src={
+                  posterPath
+                    ? `https://image.tmdb.org/t/p/w92${posterPath}`
+                    : undefined
+                }
+                alt={title}
+                fallbackType={mediaType === "tv" ? "tv" : "movie"}
+                fallbackClassName="h-5 w-5"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="min-w-0 flex-1">
               <h4 className="text-sm leading-snug font-bold text-white">

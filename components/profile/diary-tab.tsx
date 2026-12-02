@@ -15,6 +15,7 @@ import {
 import Link from "next/link";
 import { DiaryItem } from "./types";
 import { cn } from "@/lib/utils";
+import MediaImage from "@/components/media-image";
 
 interface DiaryTabProps {
   diary: DiaryItem[] | undefined;
@@ -205,13 +206,19 @@ export function DiaryTab({
 
                       {/* Thumbnail poster */}
                       <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 shadow-md">
-                        {entry.posterPath ? (
-                          <img
-                            src={`https://image.tmdb.org/t/p/w92${entry.posterPath}`}
-                            alt={entry.title}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : null}
+                        <MediaImage
+                          src={
+                            entry.posterPath
+                              ? `https://image.tmdb.org/t/p/w92${entry.posterPath}`
+                              : undefined
+                          }
+                          alt={entry.title}
+                          fallbackType={
+                            entry.mediaType === "tv" ? "tv" : "movie"
+                          }
+                          fallbackClassName="h-5 w-5"
+                          className="h-full w-full object-cover"
+                        />
                         {entry.rewatch && (
                           <div
                             className="absolute top-1 right-1 flex items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-600/90 p-0.5 text-white shadow"

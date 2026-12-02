@@ -1,5 +1,7 @@
 import { RefObject } from "react";
 import { Play } from "lucide-react";
+import { isPlaceholderImage } from "@/lib/tmdb-image";
+import MediaImage from "@/components/media-image";
 
 interface MediaHeroProps {
   backdropRef: RefObject<HTMLDivElement | null>;
@@ -22,13 +24,35 @@ export default function MediaHero({
     <div className="relative h-[65svh] w-full overflow-hidden">
       <div
         ref={backdropRef}
-        className="absolute inset-0 hidden scale-102 bg-cover bg-top bg-no-repeat sm:block"
-        style={{ backgroundImage: `url(${backdropUrl})` }}
-      />
-      <div
-        className="absolute inset-0 block scale-102 bg-cover bg-center bg-no-repeat sm:hidden"
-        style={{ backgroundImage: `url(${mobileBackdropUrl})` }}
-      />
+        className="absolute inset-0 hidden scale-102 sm:block"
+      >
+        {isPlaceholderImage(backdropUrl) ? (
+          <MediaImage
+            src={backdropUrl}
+            alt={title}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div
+            className="h-full w-full bg-cover bg-top bg-no-repeat"
+            style={{ backgroundImage: `url(${backdropUrl})` }}
+          />
+        )}
+      </div>
+      <div className="absolute inset-0 block scale-102 sm:hidden">
+        {isPlaceholderImage(mobileBackdropUrl) ? (
+          <MediaImage
+            src={mobileBackdropUrl}
+            alt={title}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div
+            className="h-full w-full bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${mobileBackdropUrl})` }}
+          />
+        )}
+      </div>
       <div className="absolute inset-0 z-10 bg-linear-to-t from-zinc-950 via-zinc-950/45 to-transparent" />
       {canPlay && (
         <button

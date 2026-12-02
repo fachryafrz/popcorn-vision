@@ -7,8 +7,36 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: "/movie/:id",
+        destination: "/movie",
+      },
+      {
+        source: "/tv/:id",
+        destination: "/tv",
+      },
+      {
+        source: "/person/:id",
+        destination: "/person",
+      },
+      {
+        source: "/company/:id",
+        destination: "/company",
+      },
+      {
+        source: "/collection/:id",
+        destination: "/collection",
+      },
+      {
+        source: "/lists/:id",
+        destination: "/list",
+      },
+      {
+        source: "/user/:username",
+        destination: "/user",
+      },
+      {
         source: "/@:username",
-        destination: "/user/:username",
+        destination: "/user",
       },
     ];
   },

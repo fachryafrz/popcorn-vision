@@ -9,6 +9,7 @@ import {
   TMDBTrendingPerson,
 } from "@/lib/tmdb-actions";
 import { Skeleton } from "@/components/ui/skeleton";
+import MediaImage from "@/components/media-image";
 
 interface PopularPeopleSectionProps {
   onPersonClick: (personId: number) => void;
@@ -118,10 +119,18 @@ export default function PopularPeopleSection({
                     aria-label={person.name}
                   >
                     <span
-                      className="group-hover:border-primary mb-2.5 block aspect-square w-full max-w-28 rounded-full border-2 border-zinc-800 bg-zinc-900 bg-cover bg-center shadow-md transition-[transform,border-color] duration-200 group-hover:scale-105"
-                      style={{ backgroundImage: `url(${pic})` }}
+                      className="group-hover:border-primary mb-2.5 block aspect-square w-full max-w-28 overflow-hidden rounded-full border-2 border-zinc-800 bg-zinc-900 shadow-md transition-[transform,border-color] duration-200 group-hover:scale-105"
                       aria-hidden="true"
-                    />
+                    >
+                      <MediaImage
+                        src={pic}
+                        alt={person.name}
+                        fallbackType="person"
+                        fallbackClassName="h-6 w-6"
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </span>
                     <span className="group-hover:text-primary w-full truncate text-sm font-semibold text-white transition-colors">
                       {person.name}
                     </span>

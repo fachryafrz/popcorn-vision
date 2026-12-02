@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useMutation } from "convex/react";
 import { useQuery } from "convex-helpers/react/cache";
 import Link from "next/link";
+import MediaImage from "@/components/media-image";
 
 import { api } from "@/convex/_generated/api";
 import { authClient } from "@/lib/auth-client";
@@ -371,10 +372,13 @@ export default function QuickViewModal({
                 />
               ) : (
                 <>
-                  <div
-                    className="absolute inset-0 scale-105 bg-cover bg-center transition-all duration-500"
-                    style={{ backgroundImage: `url(${backdropUrl})` }}
-                  />
+                  <div className="absolute inset-0 scale-105 transition-all duration-500">
+                    <MediaImage
+                      src={backdropUrl}
+                      alt={media.title || media.name || details?.title || details?.name || ""}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                   <div className="absolute inset-0 z-10 bg-linear-to-t from-zinc-950 via-zinc-950/50 to-black/20" />
                   <div className="relative z-20 px-4 text-center">
                     <Film className="mx-auto mb-2 h-12 w-12 text-zinc-500" />
@@ -668,10 +672,16 @@ export default function QuickViewModal({
                           href={`/person/${actor.id}`}
                           className="group flex cursor-pointer flex-col items-center text-center"
                         >
-                          <div
-                            className="group-hover:border-primary mb-1.5 h-10 w-10 rounded-full border border-zinc-800 bg-cover bg-center shadow-md transition-all duration-300 group-hover:scale-105 sm:h-12 sm:w-12"
-                            style={{ backgroundImage: `url(${actorPic})` }}
-                          />
+                          <div className="group-hover:border-primary mb-1.5 h-10 w-10 overflow-hidden rounded-full border border-zinc-800 bg-zinc-900 shadow-md transition-all duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
+                            <MediaImage
+                              src={actorPic}
+                              alt={actor.name}
+                              fallbackType="person"
+                              fallbackClassName="h-4 w-4"
+                              className="h-full w-full object-cover"
+                              loading="lazy"
+                            />
+                          </div>
                           <span className="group-hover:text-primary w-full truncate text-[10px] font-semibold text-white transition-colors">
                             {actor.name}
                           </span>

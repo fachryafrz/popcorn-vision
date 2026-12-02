@@ -32,7 +32,9 @@ import {
   getHeroMobileBackdropUrl,
   getPosterThumbnailUrl,
   getLogoUrl,
+  isPlaceholderImage,
 } from "@/lib/tmdb-image";
+import MediaImage from "@/components/media-image";
 
 interface HeroProps {
   items: TMDBMedia[];
@@ -180,20 +182,30 @@ function HeroSlide({
   return (
     <div className="relative flex h-full w-full items-end px-6 pb-16 sm:px-16 sm:pb-24 md:px-20">
       {/* Responsive Backdrop using semantic picture with art-direction */}
-      <picture className="pointer-events-none absolute inset-0 select-none">
-        <source
-          media="(max-width: 639px)"
-          srcSet={mobileBackdropUrl}
-        />
-        <img
-          src={backdropUrl}
-          alt={media.title || media.name || "Hero backdrop"}
-          fetchPriority={isFirstSlide ? "high" : "low"}
-          loading={isFirstSlide ? "eager" : "lazy"}
-          decoding="async"
-          className="h-full w-full object-cover object-center transition-transform duration-700"
-        />
-      </picture>
+      {isPlaceholderImage(backdropUrl) ? (
+        <div className="pointer-events-none absolute inset-0 select-none">
+          <MediaImage
+            src={backdropUrl}
+            alt={media.title || media.name || "Hero backdrop"}
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+      ) : (
+        <picture className="pointer-events-none absolute inset-0 select-none">
+          <source
+            media="(max-width: 639px)"
+            srcSet={mobileBackdropUrl}
+          />
+          <img
+            src={backdropUrl}
+            alt={media.title || media.name || "Hero backdrop"}
+            fetchPriority={isFirstSlide ? "high" : "low"}
+            loading={isFirstSlide ? "eager" : "lazy"}
+            decoding="async"
+            className="h-full w-full object-cover object-center transition-transform duration-700"
+          />
+        </picture>
+      )}
 
       {/* Black-out Overlay Gradient */}
       <div className="absolute inset-0 z-10 bg-linear-to-t from-zinc-950 via-zinc-950/45 to-black/10" />
@@ -205,7 +217,7 @@ function HeroSlide({
           onClick={() => onQuickView(media)}
           className="hidden h-76 w-52 shrink-0 transform cursor-pointer overflow-hidden rounded-2xl border border-zinc-700/30 shadow-2xl shadow-black/85 transition-all duration-300 hover:scale-102 lg:block"
         >
-          <img
+          <MediaImage
             src={posterUrl}
             alt={media.title || media.name}
             loading={isFirstSlide ? "eager" : "lazy"}

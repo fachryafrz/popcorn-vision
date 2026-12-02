@@ -10,6 +10,7 @@ import { useState } from "react";
 
 import { removeGuestWatchProgress } from "@/lib/guest-watch";
 import { getStillThumbnailUrl } from "@/lib/tmdb-image";
+import MediaImage from "@/components/media-image";
 
 export interface ContinueWatchingItem {
   _id: string;
@@ -102,9 +103,10 @@ export default function ContinueWatchingCard({
           aria-label={`Continue watching ${item.title}`}
         />
 
-        <img
+        <MediaImage
           src={imagePath}
           alt={item.title}
+          fallbackType={item.mediaType === "tv" ? "tv" : "movie"}
           className="h-full w-full object-cover transition-transform duration-500 md:group-hover:scale-105"
           loading="lazy"
           decoding="async"

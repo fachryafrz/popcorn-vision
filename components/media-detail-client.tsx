@@ -10,6 +10,7 @@ import { authClient } from "@/lib/auth-client";
 import { TMDBMedia } from "@/lib/tmdb";
 import { useStreamingServers } from "@/hooks/use-streaming-servers";
 import { MediaDetailSkeleton } from "@/components/skeletons";
+import MediaImage from "@/components/media-image";
 import { TrendingUp } from "lucide-react";
 import Card from "./card";
 import { useAuthModalStore } from "@/lib/auth-modal-store";
@@ -967,11 +968,13 @@ export default function MediaDetailClient({
       {/* Content Container - Shifted Upwards to Overlap Backdrop */}
       <div className="relative z-20 mx-auto -mt-24 flex max-w-7xl flex-col items-start gap-8 px-6 sm:-mt-36 sm:px-12 lg:-mt-44 lg:flex-row lg:gap-12 lg:px-20">
         {/* Large Poster Sidebar */}
-        <div className="border-zinc-850 hidden w-64 shrink-0 transform overflow-hidden rounded-2xl border bg-zinc-900/60 shadow-2xl shadow-black/85 backdrop-blur-md transition-all duration-300 hover:scale-102 xl:sticky xl:top-22 xl:block">
-          <img
+        <div className="border-zinc-850 hidden aspect-2/3 w-64 shrink-0 transform overflow-hidden rounded-2xl border bg-zinc-900/60 shadow-2xl shadow-black/85 backdrop-blur-md transition-all duration-300 hover:scale-102 xl:sticky xl:top-22 xl:block">
+          <MediaImage
             src={posterUrl}
             alt={details?.title || details?.name}
-            className="h-auto w-full object-cover"
+            fallbackType={mediaType}
+            fallbackClassName="h-10 w-10"
+            className="h-full w-full object-cover"
             draggable={false}
           />
         </div>

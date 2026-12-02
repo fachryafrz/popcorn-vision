@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import MediaImage from "@/components/media-image";
 import { X, Users, LogOut, Trash2, Volume2, VolumeX, UserX, Loader2 } from "lucide-react";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
@@ -302,7 +303,7 @@ export default function DetailsPanel({
                   className="border-zinc-850 hover:border-zinc-650 aspect-2/3 cursor-pointer overflow-hidden rounded-lg border bg-zinc-900 shadow-inner transition-colors"
                   title={msg.sharedMediaTitle}
                 >
-                  <img
+                  <MediaImage
                     src={posterUrl}
                     alt={msg.sharedMediaTitle}
                     className="h-full w-full object-cover"

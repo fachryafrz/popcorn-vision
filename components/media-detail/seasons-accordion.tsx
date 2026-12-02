@@ -1,4 +1,5 @@
 import { RefObject, useState } from "react";
+import MediaImage from "@/components/media-image";
 import { Loader2, CheckCircle2, Check, CalendarPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -114,10 +115,12 @@ export default function SeasonsAccordion({
               )}
             >
               <div className="aspect-2/3 w-16 shrink-0 overflow-hidden rounded-xl bg-zinc-950">
-                <img
+                <MediaImage
                   src={posterUrl}
                   alt={s.name}
+                  fallbackType="tv"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  fallbackClassName="h-5 w-5"
                 />
               </div>
               <div className="flex min-w-0 flex-1 flex-col justify-center text-left font-medium">
@@ -214,9 +217,10 @@ export default function SeasonsAccordion({
                       >
                         {/* Still image / thumbnail */}
                         <div className="group relative aspect-video w-full shrink-0 overflow-hidden rounded-lg bg-zinc-950 sm:w-44">
-                          <img
+                          <MediaImage
                             src={stillUrl}
                             alt={ep.name}
+                            fallbackType="tv"
                             className="h-full w-full object-cover"
                           />
                           {!isEpisodeUnreleased && (
