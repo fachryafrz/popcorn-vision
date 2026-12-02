@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Mousewheel, Navigation } from "swiper/modules";
 import "swiper/css";
 import { CastItem } from "./types";
+import MediaImage from "@/components/media-image";
 
 interface CastSliderProps {
   cast: CastItem[];
@@ -87,10 +88,18 @@ export default function CastSlider({ cast, onPersonClick }: CastSliderProps) {
                   aria-label={`${actor.name} as ${actor.character}`}
                 >
                   <span
-                    className="group-hover:border-primary mb-3 block aspect-square w-full max-w-24 rounded-full border-2 border-zinc-800 bg-zinc-900 bg-cover bg-center shadow-md transition-[transform,border-color] duration-200 group-hover:scale-105"
-                    style={{ backgroundImage: `url(${actorPic})` }}
+                    className="group-hover:border-primary mb-3 block aspect-square w-full max-w-24 overflow-hidden rounded-full border-2 border-zinc-800 bg-zinc-900 shadow-md transition-[transform,border-color] duration-200 group-hover:scale-105"
                     aria-hidden="true"
-                  />
+                  >
+                    <MediaImage
+                      src={actorPic}
+                      alt={actor.name}
+                      fallbackType="person"
+                      fallbackClassName="h-6 w-6"
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  </span>
                   <span className="group-hover:text-primary w-full truncate text-sm font-semibold text-white transition-colors">
                     {actor.name}
                   </span>

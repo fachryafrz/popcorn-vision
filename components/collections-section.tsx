@@ -10,6 +10,7 @@ import {
   TMDBCollectionDetails,
 } from "@/lib/tmdb-actions";
 import { CollectionsCarouselSkeleton } from "@/components/skeletons";
+import MediaImage from "@/components/media-image";
 
 const IMAGE_BASE =
   process.env.NEXT_PUBLIC_API_IMAGE_500 || "https://image.tmdb.org/t/p/w500";
@@ -82,9 +83,10 @@ export default function CollectionsSection() {
                     href={`/collection/${collection.id}`}
                     className="group relative block aspect-video w-full overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900 shadow-lg transition-all duration-300 hover:border-zinc-600/80 hover:shadow-2xl"
                   >
-                    <img
+                    <MediaImage
                       src={imageUrl}
                       alt={collection.name}
+                      fallbackType="collection"
                       loading="lazy"
                       draggable={false}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

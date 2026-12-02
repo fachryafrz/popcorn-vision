@@ -3,6 +3,7 @@ import "swiper/css";
 import { FreeMode, Mousewheel } from "swiper/modules";
 import { Users } from "lucide-react";
 import Link from "next/link";
+import MediaImage from "@/components/media-image";
 
 interface CrewSliderItem {
   id: number;
@@ -53,10 +54,16 @@ export default function CrewSlider({ title, items }: CrewSliderProps) {
                   href={`/person/${item.id}`}
                   className="group flex w-full flex-col items-center text-center cursor-pointer"
                 >
-                  <div
-                    className="mb-2 h-16 w-16 rounded-full border-2 border-zinc-800 bg-zinc-900 bg-cover bg-center shadow-md sm:h-20 sm:w-20 transition-all duration-300 group-hover:scale-105 group-hover:border-primary"
-                    style={{ backgroundImage: `url(${pic})` }}
-                  />
+                  <div className="mb-2 h-16 w-16 overflow-hidden rounded-full border-2 border-zinc-800 bg-zinc-900 shadow-md sm:h-20 sm:w-20 transition-all duration-300 group-hover:scale-105 group-hover:border-primary">
+                    <MediaImage
+                      src={pic}
+                      alt={item.name}
+                      fallbackType="person"
+                      fallbackClassName="h-5 w-5"
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
                   <span className="w-full truncate text-xs font-semibold text-white group-hover:text-primary transition-colors">
                     {item.name}
                   </span>

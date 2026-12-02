@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import MediaImage from "@/components/media-image";
 import { getPersonDetails } from "@/lib/tmdb-actions";
 import {
   Loader2,
@@ -99,9 +100,11 @@ export default function PersonQuickViewModal({
             {/* Left Column: Photo & Action */}
             <div className="relative flex flex-col items-center justify-center border-b border-zinc-900 bg-zinc-950 p-6 md:h-full md:w-[280px] md:shrink-0 md:border-r md:border-b-0">
               <div className="aspect-2/3 w-full max-w-[200px] overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900 shadow-xl transition-all duration-300 hover:scale-102">
-                <img
+                <MediaImage
                   src={profileUrl}
                   alt={person.name}
+                  fallbackType="person"
+                  fallbackClassName="h-9 w-9"
                   className="h-full w-full object-cover"
                 />
               </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CollectionPart } from "./types";
+import MediaImage from "@/components/media-image";
 
 interface CollectionGridProps {
   collectionParts: CollectionPart[];
@@ -33,9 +34,10 @@ export default function CollectionGrid({
               className="group border-zinc-850 flex cursor-pointer flex-col gap-2 rounded-2xl border bg-zinc-900/45 p-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-800 hover:bg-zinc-900/80"
             >
               <div className="aspect-2/3 w-full overflow-hidden rounded-xl bg-zinc-950">
-                <img
+                <MediaImage
                   src={posterUrl}
                   alt={part.title}
+                  fallbackType="movie"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>

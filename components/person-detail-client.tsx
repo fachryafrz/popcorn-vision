@@ -10,6 +10,7 @@ import {
 } from "@/lib/tmdb-actions";
 import { useAuthModalStore } from "@/lib/auth-modal-store";
 import { PersonDetailSkeleton, CardSkeleton } from "@/components/skeletons";
+import MediaImage from "@/components/media-image";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   ArrowLeft,
@@ -296,9 +297,11 @@ export default function PersonDetailClient({
           {/* Left Column: Photo & Details */}
           <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <div className="aspect-2/3 w-full max-w-70 overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900 shadow-2xl">
-              <img
+              <MediaImage
                 src={profileUrl}
                 alt={person.name}
+                fallbackType="person"
+                fallbackClassName="h-10 w-10"
                 className="h-full w-full object-cover"
               />
             </div>

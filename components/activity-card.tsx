@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import MediaImage from "@/components/media-image";
 import { useMutation } from "convex/react";
 import { useQuery } from "convex-helpers/react/cache";
 import { api } from "@/convex/_generated/api";
@@ -262,7 +263,7 @@ export default function ActivityCard({
               href={`/${activity.mediaType}/${activity.mediaId}`}
               className="aspect-2/3 w-14 shrink-0 overflow-hidden rounded-lg bg-zinc-900"
             >
-              <img
+              <MediaImage
                 src={posterUrl}
                 alt={activity.title}
                 className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"

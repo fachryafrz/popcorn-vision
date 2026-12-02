@@ -13,6 +13,7 @@ import QuickViewModal from "@/components/quick-view-modal";
 import { useAuthModalStore } from "@/lib/auth-modal-store";
 import { useQuickViewMediaState } from "@/hooks/use-query-modal-state";
 import { Skeleton } from "@/components/ui/skeleton";
+import MediaImage from "@/components/media-image";
 
 const BACKDROP_BASE =
   process.env.NEXT_PUBLIC_API_IMAGE_ORIGINAL ||
@@ -195,11 +196,12 @@ export default function CollectionDetailClient({
 
       {/* Collection Header */}
       <div className="relative z-20 -mt-24 flex flex-col items-start gap-8 px-6 sm:-mt-32 sm:px-12 lg:flex-row lg:gap-12 lg:px-20">
-        <div className="hidden w-56 shrink-0 overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900 shadow-2xl xl:block">
-          <img
+        <div className="hidden aspect-2/3 w-56 shrink-0 overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900 shadow-2xl xl:block">
+          <MediaImage
             src={posterUrl}
             alt={collection.name}
-            className="aspect-2/3 w-full object-cover"
+            fallbackType="collection"
+            className="h-full w-full object-cover"
             draggable={false}
           />
         </div>

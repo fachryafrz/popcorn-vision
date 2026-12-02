@@ -15,6 +15,10 @@ export type TMDBImageSize = keyof typeof IMAGE_CONFIG;
 
 export const DEFAULT_PLACEHOLDER_IMAGE = "/logo/v2/popcorn_cropped_transparent.png";
 
+export function isPlaceholderImage(src?: string | null): boolean {
+  return !src || src === DEFAULT_PLACEHOLDER_IMAGE;
+}
+
 export function getTMDBImageUrl(
   path: string | null | undefined,
   size: TMDBImageSize,
