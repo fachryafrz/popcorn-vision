@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.13.8] - 2026-12-05
+
+### Fixed
+- **Account & Platform Security**: Strengthened sign-in, session protection, and core platform security to keep your account and data safe.
+- **Google Account Disconnection**: Updated the Settings security flow so disconnecting a linked Google account works reliably.
+
+---
+
 ## [2.13.7] - 2026-12-05
 
 ### Changed

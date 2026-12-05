@@ -21,10 +21,31 @@ export const CHANGELOG_MILESTONES: readonly ChangelogMilestone[] = [
   // --- 2026 Milestones ---
   // ==========================================
   {
+    version: "2.13.8",
+    title: "Security & Account Protection Update",
+    releaseDate: "2026-12-05",
+    isLatest: true,
+    summary:
+      "Strengthens account sign-in, session security, and core platform stability, while keeping Google account disconnection in Settings working smoothly.",
+    changes: [
+      {
+        type: "fix",
+        title: "Account & Platform Security",
+        description:
+          "Applied important security updates across sign-in, session handling, and core platform dependencies to better protect your account and data.",
+      },
+      {
+        type: "fix",
+        title: "Google Account Disconnection",
+        description:
+          "Updated the Settings security flow so unlinking a connected Google account works reliably.",
+      },
+    ],
+  },
+  {
     version: "2.13.7",
     title: "Animated Release & Episode Countdowns",
     releaseDate: "2026-12-05",
-    isLatest: true,
     summary:
       "Brings smooth rolling digit animations to upcoming premiere and next episode countdowns, along with a visual color fix on episode cards.",
     changes: [

@@ -19,6 +19,7 @@ interface SecuritySectionProps {
 }
 interface LinkedAccount {
   id: string;
+  accountId: string;
   providerId: string;
   userId: string;
 }
@@ -79,10 +80,18 @@ export default function SecuritySection({
   };
 
   const handleUnlinkGoogle = async () => {
+    const googleAccount = accounts.find(
+      (acc: LinkedAccount) => acc.providerId === "google",
+    );
+    if (!googleAccount) {
+      toast.error("Google account not found");
+      return;
+    }
+
     setUnlinking(true);
     try {
       const res = await authClient.unlinkAccount({
-        providerId: "google",
+        accountId: googleAccount.accountId,
       });
       if (res?.error) {
         toast.error(res.error.message || "Failed to unlink Google account");
