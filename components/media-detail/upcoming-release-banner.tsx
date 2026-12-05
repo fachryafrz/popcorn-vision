@@ -87,6 +87,7 @@ export default function UpcomingReleaseBanner({
             targetDate={releaseDate}
             variant="block"
             label="Premiere Countdown"
+            animated
           />
         </div>
       </div>

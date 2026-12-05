@@ -75,8 +75,14 @@ export default function NextEpisodeCard({
               <div className="absolute inset-0 bg-black/40" />
             </div>
           ) : (
-            <div className="border-primary/20 bg-primary/10 hidden h-20 w-20 shrink-0 items-center justify-center rounded-xl border sm:flex">
-              <Tv className="text-primary h-8 w-8" />
+            <div
+              className={cn(
+                "hidden h-20 w-20 shrink-0 items-center justify-center rounded-xl border transition-colors sm:flex",
+                colorStyles.border,
+                colorStyles.bg,
+              )}
+            >
+              <Tv className={cn("h-8 w-8 transition-colors", colorStyles.icon)} />
             </div>
           )}
 
@@ -124,6 +130,7 @@ export default function NextEpisodeCard({
             targetDate={targetTimestamp}
             variant="block"
             label="Countdown to Airing"
+            animated
           />
         </div>
       </div>

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.13.7] - 2026-12-05
+
+### Changed
+- **Animated Release & Episode Countdowns**: Upcoming movie, series premiere, and next episode countdowns now feature smooth rolling digit animations as each second ticks down.
+
+### Fixed
+- **Consistent Episode Card Colors**: Fixed the fallback TV icon on upcoming episode cards so its accent color matches the rest of the card when an episode is airing soon or available now.
+
+---
+
 ## [2.13.6] - 2026-11-19
 
 ### Added

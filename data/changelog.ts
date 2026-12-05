@@ -21,10 +21,31 @@ export const CHANGELOG_MILESTONES: readonly ChangelogMilestone[] = [
   // --- 2026 Milestones ---
   // ==========================================
   {
+    version: "2.13.7",
+    title: "Animated Release & Episode Countdowns",
+    releaseDate: "2026-12-05",
+    isLatest: true,
+    summary:
+      "Brings smooth rolling digit animations to upcoming premiere and next episode countdowns, along with a visual color fix on episode cards.",
+    changes: [
+      {
+        type: "ui",
+        title: "Animated Release & Episode Countdowns",
+        description:
+          "Upcoming movie, series premiere, and next TV episode countdowns now roll smoothly with each passing second.",
+      },
+      {
+        type: "fix",
+        title: "Consistent Episode Card Colors",
+        description:
+          "Updated the fallback TV icon on upcoming episode cards so its border and icon color match the card's airing status.",
+      },
+    ],
+  },
+  {
     version: "2.13.6",
     title: "Automatic Region Detection & Home Polish",
     releaseDate: "2026-11-19",
-    isLatest: true,
     summary:
       "Automatically sets your region for localized streaming availability, adds keyboard navigation to the hero banner, and refines the home screen layout.",
     changes: [

@@ -1136,7 +1136,6 @@ export default function MediaDetailClient({
         {recommendations.length > 0 && (
           <div className="space-y-6">
             <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight text-white">
-              <TrendingUp className="text-primary h-5 w-5" />
               More Like This
             </h2>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">

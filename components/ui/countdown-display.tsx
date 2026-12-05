@@ -1,8 +1,11 @@
 "use client";
 
 import { useCountdown } from "@/hooks/use-countdown";
+import Counter from "@/components/ui/counter";
 import { cn } from "@/lib/utils";
 import { Clock, Play } from "lucide-react";
+
+const NO_GROUPING_FORMAT: Intl.NumberFormatOptions = { useGrouping: false };
 
 export interface CountdownDisplayProps {
   targetDate: string | number | Date | null | undefined;
@@ -10,6 +13,7 @@ export interface CountdownDisplayProps {
   className?: string;
   label?: string;
   showIcon?: boolean;
+  animated?: boolean;
 }
 
 export default function CountdownDisplay({
@@ -18,6 +22,7 @@ export default function CountdownDisplay({
   className,
   label,
   showIcon = true,
+  animated = false,
 }: CountdownDisplayProps) {
   const { days, hours, minutes, seconds, isEnded, isImminent, isMounted } =
     useCountdown(targetDate);
@@ -112,10 +117,10 @@ export default function CountdownDisplay({
 
   if (variant === "block") {
     const timeUnits = [
-      { label: "Days", value: pad(days) },
-      { label: "Hours", value: pad(hours) },
-      { label: "Mins", value: pad(minutes) },
-      { label: "Secs", value: pad(seconds) },
+      { label: "Days", value: days },
+      { label: "Hours", value: hours },
+      { label: "Mins", value: minutes },
+      { label: "Secs", value: seconds },
     ];
 
     return (
@@ -141,7 +146,22 @@ export default function CountdownDisplay({
               )}
             >
               <span className="font-mono text-xl font-black tracking-tight text-white drop-shadow-sm sm:text-2xl md:text-3xl">
-                {unit.value}
+                {animated ? (
+                  <Counter
+                    value={unit.value}
+                    minDigits={2}
+                    format={NO_GROUPING_FORMAT}
+                    direction="down"
+                    duration={0.55}
+                    bounce={0.18}
+                    fade={0.25}
+                    fontSize="inherit"
+                    fontWeight="inherit"
+                    textColor="inherit"
+                  />
+                ) : (
+                  pad(unit.value)
+                )}
               </span>
               <span
                 className={cn(
