@@ -133,14 +133,19 @@ export function setToCache<T>(key: string, data: T, ttl: number = CACHE_TTL_SHOR
 function triggerBackgroundRevalidation<T>(
   key: string,
   ttl: number,
-  fetcher: () => Promise<T>
+  fetcher: () => Promise<T>,
+  shouldCache?: (data: T) => boolean
 ): void {
   if (inFlightRequests.has(key)) return;
 
   const revalidatePromise = (async () => {
     try {
       const freshData = await fetcher();
-      if (freshData !== null && freshData !== undefined) {
+      if (
+        freshData !== null &&
+        freshData !== undefined &&
+        (!shouldCache || shouldCache(freshData))
+      ) {
         setToCache(key, freshData, ttl);
       }
     } catch (err) {
@@ -163,9 +168,11 @@ function triggerBackgroundRevalidation<T>(
 export async function fetchWithCacheDedupe<T>(
   key: string,
   ttl: number,
-  fetcher: () => Promise<T>
+  fetcher: () => Promise<T>,
+  options?: { shouldCache?: (data: T) => boolean }
 ): Promise<T> {
   const now = Date.now();
+  const shouldCache = options?.shouldCache;
 
   // 1. Check L1 In-Memory Cache
   const memoryEntry = memoryCache.get(key) as CacheEntry<T> | undefined;
@@ -175,7 +182,7 @@ export async function fetchWithCacheDedupe<T>(
       return memoryEntry.data;
     }
     // Stale in memory -> return instantly, revalidate in background (SWR)
-    triggerBackgroundRevalidation(key, ttl, fetcher);
+    triggerBackgroundRevalidation(key, ttl, fetcher, shouldCache);
     return memoryEntry.data;
   }
 
@@ -190,7 +197,7 @@ export async function fetchWithCacheDedupe<T>(
       return idbEntry.data;
     }
     // Stale in IndexedDB -> return instantly, revalidate in background (SWR)
-    triggerBackgroundRevalidation(key, ttl, fetcher);
+    triggerBackgroundRevalidation(key, ttl, fetcher, shouldCache);
     return idbEntry.data;
   }
 
@@ -203,7 +210,11 @@ export async function fetchWithCacheDedupe<T>(
   const networkPromise = (async () => {
     try {
       const data = await fetcher();
-      if (data !== null && data !== undefined) {
+      if (
+        data !== null &&
+        data !== undefined &&
+        (!shouldCache || shouldCache(data))
+      ) {
         setToCache(key, data, ttl);
       }
       return data;

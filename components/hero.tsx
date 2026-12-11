@@ -61,7 +61,7 @@ function HeroSlide({
   const isLoggedIn = !!session.data?.user;
   const [watchlistLoading, setWatchlistLoading] = useState(false);
   const [favoriteLoading, setFavoriteLoading] = useState(false);
-  const [logoError, setLogoError] = useState(false);
+  const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
 
   const { isWatchlisted: checkWatchlisted, isFavorited: checkFavorited } = useUserLibrary();
 
@@ -166,6 +166,7 @@ function HeroSlide({
   );
   const posterUrl = getPosterThumbnailUrl(media.poster_path);
   const logoUrl = getLogoUrl(media.logo_path);
+  const logoError = failedLogoUrl === logoUrl;
 
   const releaseYear = media.release_date
     ? new Date(media.release_date).getFullYear()
@@ -249,7 +250,7 @@ function HeroSlide({
                 loading={isFirstSlide ? "eager" : "lazy"}
                 decoding="async"
                 className="h-full w-auto object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)] filter"
-                onError={() => setLogoError(true)}
+                onError={() => setFailedLogoUrl(logoUrl)}
               />
             </div>
           ) : (

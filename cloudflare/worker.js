@@ -154,7 +154,10 @@ export default {
         responseHeaders.set(key, val);
       });
 
-      responseHeaders.set("Cache-Control", "public, max-age=3600, s-maxage=3600");
+      responseHeaders.set(
+        "Cache-Control",
+        upstreamResponse.ok ? "public, max-age=3600, s-maxage=3600" : "no-store"
+      );
       responseHeaders.set("X-Cache-Status", "MISS-UPSTREAM");
 
       const responseToReturn = new Response(upstreamResponse.body, {
