@@ -182,32 +182,64 @@ export async function tmdbFetch<T>(
   return (await res.json()) as T;
 }
 
+interface MediaImagesFetchResult extends MediaImages {
+  failed: boolean;
+}
+
 // Helper to fetch logo and textless poster paths for a media item
-async function fetchMediaImages(mediaType: "movie" | "tv", id: number): Promise<MediaImages> {
-  try {
-    const data = await tmdbFetch<{ logos?: TMDBLogo[]; posters?: TMDBPoster[] }>(`/${mediaType}/${id}/images`, {
-      include_image_language: "en,null",
-    });
-    const logos = data.logos ?? [];
-    const posters = data.posters ?? [];
-
-    let logoPath: string | null = null;
-    if (logos.length > 0) {
-      const englishLogo = logos.find((l) => l.iso_639_1 === "en");
-      logoPath = (englishLogo ?? logos[0]).file_path ?? null;
-    }
-
-    let textlessPosterPath: string | null = null;
-    if (posters.length > 0) {
-      const textlessPoster = posters.find((p) => p.iso_639_1 === null);
-      textlessPosterPath = (textlessPoster ?? posters[0]).file_path ?? null;
-    }
-
-    return { logoPath, textlessPosterPath };
-  } catch (error) {
-    console.error(`Error fetching images for ${mediaType} ${id}:`, error);
-    return { logoPath: null, textlessPosterPath: null };
+async function fetchMediaImages(
+  mediaType: "movie" | "tv",
+  id: number,
+  originalLanguage?: string
+): Promise<MediaImagesFetchResult> {
+  const includeLanguages = ["en", "null"];
+  if (originalLanguage && originalLanguage !== "en") {
+    includeLanguages.push(originalLanguage);
   }
+  const includeImageLanguage = includeLanguages.join(",");
+
+  const maxAttempts = 2;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const data = await tmdbFetch<{ logos?: TMDBLogo[]; posters?: TMDBPoster[] }>(
+        `/${mediaType}/${id}/images`,
+        {
+          include_image_language: includeImageLanguage,
+        }
+      );
+      const logos = data.logos ?? [];
+      const posters = data.posters ?? [];
+
+      let logoPath: string | null = null;
+      if (logos.length > 0) {
+        const englishLogo = logos.find((l) => l.iso_639_1 === "en");
+        const languageNeutralLogo = logos.find((l) => l.iso_639_1 === null);
+        const originalLanguageLogo = originalLanguage
+          ? logos.find((l) => l.iso_639_1 === originalLanguage)
+          : undefined;
+        logoPath =
+          (englishLogo ?? languageNeutralLogo ?? originalLanguageLogo ?? logos[0]).file_path ??
+          null;
+      }
+
+      let textlessPosterPath: string | null = null;
+      if (posters.length > 0) {
+        const textlessPoster = posters.find((p) => p.iso_639_1 === null);
+        textlessPosterPath = (textlessPoster ?? posters[0]).file_path ?? null;
+      }
+
+      return { logoPath, textlessPosterPath, failed: false };
+    } catch (error) {
+      if (attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        continue;
+      }
+      console.error(`Error fetching images for ${mediaType} ${id}:`, error);
+      return { logoPath: null, textlessPosterPath: null, failed: true };
+    }
+  }
+
+  return { logoPath: null, textlessPosterPath: null, failed: true };
 }
 
 // ==========================================
@@ -245,41 +277,67 @@ export function getCachedCompanyTVShows(companyId: string, page: number = 1): TM
 // Hero Items
 export async function getHeroItems(): Promise<TMDBMedia[]> {
   const cacheKey = "hero-items";
-  return await fetchWithCacheDedupe(cacheKey, CACHE_TTL_SHORT, async () => {
-    try {
-      const res = await tmdbFetch<{ results: TMDBRawItem[] }>("/trending/all/week");
-      const clean = cleanMediaData(res.results ?? []);
+  let hasPartialFailure = false;
 
-      // Deduplicate
-      const seen = new Set<string>();
-      const uniqueItems: TMDBMedia[] = [];
-      for (const item of clean) {
-        const key = `${item.media_type ?? "movie"}-${item.id}`;
-        if (!seen.has(key)) {
-          seen.add(key);
-          uniqueItems.push(item);
+  return await fetchWithCacheDedupe(
+    cacheKey,
+    CACHE_TTL_SHORT,
+    async () => {
+      hasPartialFailure = false;
+      try {
+        const res = await tmdbFetch<{ results: TMDBRawItem[] }>("/trending/all/week");
+        const clean = cleanMediaData(res.results ?? []);
+
+        // Deduplicate
+        const seen = new Set<string>();
+        const uniqueItems: TMDBMedia[] = [];
+        for (const item of clean) {
+          const key = `${item.media_type ?? "movie"}-${item.id}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            uniqueItems.push(item);
+          }
         }
+
+        // Sort by popularity and select top 15
+        const topItems = uniqueItems.sort((a, b) => b.popularity - a.popularity).slice(0, 15);
+
+        // Fetch logos and textless posters in bounded batches to avoid request bursts
+        const enrichedItems: TMDBMedia[] = [];
+        const batchSize = 5;
+        for (let i = 0; i < topItems.length; i += batchSize) {
+          const batch = topItems.slice(i, i + batchSize);
+          const batchResults = await Promise.all(
+            batch.map(async (item) => {
+              const { logoPath, textlessPosterPath, failed } = await fetchMediaImages(
+                item.media_type ?? "movie",
+                item.id,
+                item.original_language
+              );
+              if (failed) {
+                hasPartialFailure = true;
+              }
+              return {
+                ...item,
+                logo_path: logoPath,
+                textless_poster_path: textlessPosterPath,
+              };
+            })
+          );
+          enrichedItems.push(...batchResults);
+        }
+
+        return enrichedItems;
+      } catch (error) {
+        hasPartialFailure = true;
+        console.error("Error fetching hero items:", error);
+        return [];
       }
-
-      // Sort by popularity and select top 15
-      const topItems = uniqueItems.sort((a, b) => b.popularity - a.popularity).slice(0, 15);
-
-      // Fetch logos and textless posters in parallel
-      return await Promise.all(
-        topItems.map(async (item) => {
-          const { logoPath, textlessPosterPath } = await fetchMediaImages(item.media_type ?? "movie", item.id);
-          return {
-            ...item,
-            logo_path: logoPath,
-            textless_poster_path: textlessPosterPath,
-          };
-        })
-      );
-    } catch (error) {
-      console.error("Error fetching hero items:", error);
-      return [];
+    },
+    {
+      shouldCache: (items) => items.length > 0 && !hasPartialFailure,
     }
-  });
+  );
 }
 
 // Trending Now

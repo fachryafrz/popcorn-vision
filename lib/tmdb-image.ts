@@ -89,8 +89,11 @@ export function getStillThumbnailUrl(
 }
 
 /**
- * Logo thumbnail for titles (w500).
+ * Logo thumbnail for titles (w500 for raster, original for SVG since TMDB CDN does not resize SVGs at w500).
  */
 export function getLogoUrl(logoPath: string | null | undefined): string {
+  if (logoPath && logoPath.toLowerCase().endsWith(".svg")) {
+    return getTMDBImageUrl(logoPath, "original");
+  }
   return getTMDBImageUrl(logoPath, "w500");
 }

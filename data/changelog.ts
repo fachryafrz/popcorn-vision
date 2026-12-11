@@ -21,10 +21,31 @@ export const CHANGELOG_MILESTONES: readonly ChangelogMilestone[] = [
   // --- 2026 Milestones ---
   // ==========================================
   {
+    version: "2.13.9",
+    title: "Reliable Home Banner Title Logos",
+    releaseDate: "2026-12-11",
+    isLatest: true,
+    summary:
+      "Improves reliability of featured movie and TV show title logos on the home slider so they display consistently without needing to clear browser data.",
+    changes: [
+      {
+        type: "fix",
+        title: "Reliable Home Banner Title Logos",
+        description:
+          "Resolved an issue where featured movie and TV show title logos on the home slider could occasionally fall back to plain text and remain missing until browser data was cleared.",
+      },
+      {
+        type: "fix",
+        title: "International & Crisp Title Artwork",
+        description:
+          "Improved title logo display for international movies and series as well as high-resolution logo artwork across featured home slides.",
+      },
+    ],
+  },
+  {
     version: "2.13.8",
     title: "Security & Account Protection Update",
     releaseDate: "2026-12-05",
-    isLatest: true,
     summary:
       "Strengthens account sign-in, session security, and core platform stability, while keeping Google account disconnection in Settings working smoothly.",
     changes: [

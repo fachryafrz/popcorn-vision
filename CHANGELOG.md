@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.13.9] - 2026-12-11
+
+### Fixed
+- **Reliable Home Banner Title Logos**: Fixed an issue where featured movie and TV show title logos on the home slider could occasionally fall back to plain text and stay missing until browser data was cleared.
+- **International & Crisp Title Artwork**: Improved logo loading for international releases and high-resolution title artwork across home slider slides.
+
+---
+
 ## [2.13.8] - 2026-12-05
 
 ### Fixed
