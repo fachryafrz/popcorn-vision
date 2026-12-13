@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.13.10] - 2026-12-14
+
+### Fixed
+- **Eliminated Stuck Navigation Progress Bar**: Removed the top loading bar that could occasionally keep creeping across the screen after a page had already finished opening, resulting in cleaner and distraction-free page transitions.
+
+---
+
 ## [2.13.9] - 2026-12-11
 
 ### Fixed
