@@ -21,10 +21,25 @@ export const CHANGELOG_MILESTONES: readonly ChangelogMilestone[] = [
   // --- 2026 Milestones ---
   // ==========================================
   {
+    version: "2.13.10",
+    title: "Cleaner Page Navigation",
+    releaseDate: "2026-12-14",
+    isLatest: true,
+    summary:
+      "Removes the top loading progress bar so page transitions feel cleaner and never get stuck after a page has already opened.",
+    changes: [
+      {
+        type: "fix",
+        title: "Eliminated Stuck Navigation Progress Bar",
+        description:
+          "Removed the top loading bar that could occasionally keep creeping across the screen after a page had already finished opening.",
+      },
+    ],
+  },
+  {
     version: "2.13.9",
     title: "Reliable Home Banner Title Logos",
     releaseDate: "2026-12-11",
-    isLatest: true,
     summary:
       "Improves reliability of featured movie and TV show title logos on the home slider so they display consistently without needing to clear browser data.",
     changes: [
