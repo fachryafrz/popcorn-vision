@@ -423,17 +423,19 @@ export default function VideoPlayer({
           {/* Servers & Episode selectors (Right Sidebar) */}
           <div className="flex w-full scrollbar-thin flex-col gap-5 overflow-y-auto border-t border-zinc-800 bg-zinc-900/40 p-6 lg:max-h-[60svh] lg:w-1/3 lg:border-t-0 lg:border-l">
             {/* TV Episode Selector */}
-            {mediaType === "tv" && details && (
-              <div className="border-zinc-850/80 space-y-3 rounded-2xl border bg-zinc-950 p-4 shadow-inner">
-                <h4 className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
-                  <Tv className="text-primary h-3.5 w-3.5" />
-                  Episode Navigation
-                </h4>
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[9px] font-bold text-zinc-500 uppercase">
-                      Season
-                    </span>
+            {mediaType === "tv" && details && (() => {
+              const episodeCount =
+                details?.seasons?.find(
+                  (s: Season) => s.season_number === season,
+                )?.episode_count || 10;
+
+              return (
+                <div className="border-zinc-850/80 space-y-3 rounded-2xl border bg-zinc-950 p-4 shadow-inner">
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
+                      <Tv className="text-primary h-3.5 w-3.5" />
+                      Episode Navigation
+                    </h4>
                     <Select
                       value={String(season)}
                       onValueChange={(val) => {
@@ -441,8 +443,10 @@ export default function VideoPlayer({
                         setEpisode(1);
                       }}
                     >
-                      <SelectTrigger className="focus:border-primary h-8 w-full rounded-lg border-zinc-800 bg-zinc-900 px-2.5 text-xs text-white shadow-none hover:bg-zinc-800">
-                        <SelectValue placeholder="Select Season" />
+                      <SelectTrigger className="focus:border-primary h-7 w-auto min-w-[100px] rounded-lg border-zinc-800 bg-zinc-900 px-2.5 text-xs text-white shadow-none hover:bg-zinc-800">
+                        <SelectValue placeholder="Select Season">
+                          Season {season}
+                        </SelectValue>
                       </SelectTrigger>
                       <SelectContent className="rounded-lg border border-zinc-800 bg-zinc-900 text-white">
                         <SelectGroup>
@@ -462,40 +466,33 @@ export default function VideoPlayer({
                     </Select>
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[9px] font-bold text-zinc-500 uppercase">
-                      Episode
-                    </span>
-                    <Select
-                      value={String(episode)}
-                      onValueChange={(val) => setEpisode(Number(val))}
-                    >
-                      <SelectTrigger className="focus:border-primary h-8 w-full rounded-lg border-zinc-800 bg-zinc-900 px-2.5 text-xs text-white shadow-none hover:bg-zinc-800">
-                        <SelectValue placeholder="Select Episode" />
-                      </SelectTrigger>
-                      <SelectContent className="rounded-lg border border-zinc-800 bg-zinc-900 text-white">
-                        <SelectGroup>
-                          {Array.from({
-                            length:
-                              details?.seasons?.find(
-                                (s: Season) => s.season_number === season,
-                              )?.episode_count || 10,
-                          }).map((_, i) => (
-                            <SelectItem
-                              key={i}
-                              value={String(i + 1)}
-                              className="text-xs hover:bg-zinc-800 hover:text-white focus:bg-zinc-800 focus:text-white"
-                            >
-                              Episode {i + 1}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
+                  <div className="scrollbar-thin grid max-h-44 grid-cols-5 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-5 xl:grid-cols-6">
+                    {Array.from({ length: episodeCount }).map((_, i) => {
+                      const epNum = i + 1;
+                      const isSelected = episode === epNum;
+                      return (
+                        <button
+                          key={epNum}
+                          type="button"
+                          onClick={() => setEpisode(epNum)}
+                          aria-label={`Episode ${epNum}`}
+                          aria-pressed={isSelected}
+                          title={`Episode ${epNum}`}
+                          className={cn(
+                            "flex h-9 cursor-pointer items-center justify-center rounded-lg border text-xs font-semibold tabular-nums transition-all",
+                            isSelected
+                              ? "border-primary bg-primary text-primary-foreground font-bold shadow-sm"
+                              : "border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:border-zinc-700 hover:bg-zinc-800 hover:text-white",
+                          )}
+                        >
+                          {epNum}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
 
             {/* Server Selection Buttons */}
             <div className="space-y-3">

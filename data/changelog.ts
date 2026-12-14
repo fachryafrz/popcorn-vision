@@ -21,10 +21,31 @@ export const CHANGELOG_MILESTONES: readonly ChangelogMilestone[] = [
   // --- 2026 Milestones ---
   // ==========================================
   {
+    version: "2.13.11",
+    title: "Grid Episode Navigation & Dark Scrollbars",
+    releaseDate: "2026-12-14",
+    isLatest: true,
+    summary:
+      "Makes switching TV episodes faster with a numbered box grid and unifies scrollbars across the app to match the dark theme.",
+    changes: [
+      {
+        type: "ui",
+        title: "Grid-Style Episode Navigation",
+        description:
+          "Replaced the episode dropdown in the TV show player with a numbered box grid for one-click episode switching, paired with a clear active season label.",
+      },
+      {
+        type: "ui",
+        title: "Consistent Dark Scrollbars",
+        description:
+          "Unified scrollbars across sidebars, lists, and modals to match the main dark theme instead of showing bright white browser scrollbars.",
+      },
+    ],
+  },
+  {
     version: "2.13.10",
     title: "Cleaner Page Navigation",
     releaseDate: "2026-12-14",
-    isLatest: true,
     summary:
       "Removes the top loading progress bar so page transitions feel cleaner and never get stuck after a page has already opened.",
     changes: [
