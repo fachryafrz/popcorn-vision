@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.13.11] - 2026-12-14
+
+### Changed
+- **Grid-Style Episode Navigation**: Replaced the episode dropdown in the TV show player with a quick-select grid of numbered episode boxes and a season selector that clearly displays the active season.
+- **Consistent Dark Scrollbars**: Unified scrollbars across sidebars, modals, and scrollable lists to match the dark theme so bright white scrollbars no longer appear inside dark panels.
+
+---
+
 ## [2.13.10] - 2026-12-14
 
 ### Fixed
