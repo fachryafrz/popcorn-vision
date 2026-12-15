@@ -56,6 +56,7 @@ export default function HeaderStreamingProviders({
             <Link
               key={prov.provider_id}
               href={`/search?type=${mediaType}&providerId=${prov.provider_id}`}
+              prefetch={false}
               className="group hover:shadow-primary/20 relative flex h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-sm transition-all duration-200 hover:scale-110 hover:border-zinc-500 hover:shadow-md active:scale-95"
               title={`Available on ${prov.provider_name}`}
             >

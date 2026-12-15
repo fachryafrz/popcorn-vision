@@ -436,6 +436,7 @@ export default function HomeClient({
               <div className="animate-in fade-in flex w-full flex-col gap-6 py-6 duration-300">
                 <Link
                   href={username ? `/@${username}?tab=watchlist` : "#"}
+                  prefetch={false}
                   className="group flex w-fit items-center gap-1.5 px-6 text-xl font-bold tracking-tight text-white sm:px-16 sm:text-2xl md:px-20"
                 >
                   <span>My Watchlist</span>

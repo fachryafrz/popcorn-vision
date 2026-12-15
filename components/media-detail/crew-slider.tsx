@@ -52,6 +52,7 @@ export default function CrewSlider({ title, items }: CrewSliderProps) {
               <SwiperSlide key={item.id} className="py-1">
                 <Link
                   href={`/person/${item.id}`}
+                  prefetch={false}
                   className="group flex w-full flex-col items-center text-center cursor-pointer"
                 >
                   <div className="mb-2 h-16 w-16 overflow-hidden rounded-full border-2 border-zinc-800 bg-zinc-900 shadow-md sm:h-20 sm:w-20 transition-all duration-300 group-hover:scale-105 group-hover:border-primary">

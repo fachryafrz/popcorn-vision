@@ -457,6 +457,7 @@ export default function QuickViewModal({
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href={`/${media.media_type || "movie"}/${media.id}`}
+                  prefetch={false}
                   className="bg-primary hover:bg-primary/90 inline-flex items-center gap-1.5 h-9 cursor-pointer rounded-full px-4 py-4 text-xs font-semibold text-white shadow-lg shadow-red-950/40 transition-all hover:scale-105 active:scale-98"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
@@ -588,6 +589,7 @@ export default function QuickViewModal({
                     <Link
                       key={g.id}
                       href={`/search?mode=discover&type=${media.media_type || "movie"}&genre=${g.id}`}
+                      prefetch={false}
                       onClick={onClose}
                       className="hover:border-primary/50 hover:bg-primary/15 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1 text-xs font-semibold text-zinc-300 transition-colors hover:text-white"
                     >
@@ -609,6 +611,7 @@ export default function QuickViewModal({
                         <span key={d.id}>
                           <Link
                             href={`/person/${d.id}`}
+                            prefetch={false}
                             onClick={onClose}
                             className="hover:text-primary cursor-pointer underline decoration-dotted transition-colors"
                           >
@@ -633,6 +636,7 @@ export default function QuickViewModal({
                         <span key={c.id}>
                           <Link
                             href={`/person/${c.id}`}
+                            prefetch={false}
                             onClick={onClose}
                             className="hover:text-primary cursor-pointer underline decoration-dotted transition-colors"
                           >
@@ -670,6 +674,7 @@ export default function QuickViewModal({
                         <Link
                           key={actor.id}
                           href={`/person/${actor.id}`}
+                          prefetch={false}
                           className="group flex cursor-pointer flex-col items-center text-center"
                         >
                           <div className="group-hover:border-primary mb-1.5 h-10 w-10 overflow-hidden rounded-full border border-zinc-800 bg-zinc-900 shadow-md transition-all duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
@@ -706,6 +711,7 @@ export default function QuickViewModal({
                       <Link
                         key={prov.provider_id}
                         href={`/search?type=${media?.media_type || "movie"}&providerId=${prov.provider_id}`}
+                        prefetch={false}
                         onClick={onClose}
                         className="group border-zinc-850 relative flex h-9 w-9 overflow-hidden rounded-xl border bg-zinc-900 cursor-pointer transition duration-200 active:scale-90 hover:border-zinc-500"
                         title={prov.provider_name}

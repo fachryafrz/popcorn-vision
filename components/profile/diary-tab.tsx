@@ -237,7 +237,7 @@ export function DiaryTab({
                               {entry.title}
                             </h3>
                           ) : (
-                            <Link href={`/${entry.mediaType}/${entry.mediaId}`}>
+                            <Link href={`/${entry.mediaType}/${entry.mediaId}`} prefetch={false}>
                               <h3 className="cursor-pointer text-sm font-bold text-white hover:underline">
                                 {entry.title}
                               </h3>

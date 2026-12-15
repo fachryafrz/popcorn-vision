@@ -21,10 +21,25 @@ export const CHANGELOG_MILESTONES: readonly ChangelogMilestone[] = [
   // --- 2026 Milestones ---
   // ==========================================
   {
+    version: "2.13.12",
+    title: "Lighter Browsing & Lower Data Usage",
+    releaseDate: "2026-12-16",
+    isLatest: true,
+    summary:
+      "Reduces unnecessary background network requests while scrolling through movie, TV show, and profile feeds.",
+    changes: [
+      {
+        type: "perf",
+        title: "On-Demand Page Loading",
+        description:
+          "Stopped automatically pre-loading every visible card and link in the background while scrolling, saving data and keeping browsing lightweight.",
+      },
+    ],
+  },
+  {
     version: "2.13.11",
     title: "Grid Episode Navigation & Dark Scrollbars",
     releaseDate: "2026-12-14",
-    isLatest: true,
     summary:
       "Makes switching TV episodes faster with a numbered box grid and unifies scrollbars across the app to match the dark theme.",
     changes: [

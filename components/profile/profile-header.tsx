@@ -150,6 +150,7 @@ export function ProfileHeader({
                 {friendshipStatus === "friends" && targetUser && (
                   <Link
                     href={`/chat?userId=${targetUser.userId}`}
+                    prefetch={false}
                     className="bg-primary hover:bg-primary/90 inline-flex h-10 flex-1 cursor-pointer items-center justify-center rounded-xl px-5 text-xs font-bold text-white transition-all duration-200 hover:scale-[1.02] sm:flex-initial"
                   >
                     <MessageSquare className="mr-1.5 h-4 w-4" />

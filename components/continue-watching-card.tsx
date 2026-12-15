@@ -98,7 +98,7 @@ export default function ContinueWatchingCard({
       <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-zinc-800/40 bg-zinc-900">
         <Link
           href={href}
-          prefetch={true}
+          prefetch={false}
           className="absolute inset-0 z-10 cursor-pointer"
           aria-label={`Continue watching ${item.title}`}
         />
@@ -142,7 +142,7 @@ export default function ContinueWatchingCard({
       <div className="relative flex flex-col gap-1 px-1">
         <Link
           href={href}
-          prefetch={true}
+          prefetch={false}
           className="group-hover:text-primary line-clamp-1 text-sm font-semibold text-white transition-colors"
         >
           {item.title}

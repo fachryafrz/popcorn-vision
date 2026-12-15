@@ -178,6 +178,7 @@ export default function CommentNode({
         <Link
           key={index}
           href={`/@${username}`}
+          prefetch={false}
           className="text-primary font-bold hover:underline"
         >
           @{username}
@@ -223,7 +224,7 @@ export default function CommentNode({
             </AvatarFallback>
           </Avatar>
         ) : (
-          <Link href={`/@${comment.author.username}`}>
+          <Link href={`/@${comment.author.username}`} prefetch={false}>
             <Avatar className="h-9 w-9 border border-zinc-800 ring-2 ring-transparent transition-all duration-300 group-hover:ring-zinc-700/30">
               {comment.author.image && (
                 <AvatarImage
@@ -250,6 +251,7 @@ export default function CommentNode({
               ) : (
                 <Link
                   href={`/@${comment.author.username}`}
+                  prefetch={false}
                   className="text-sm font-bold text-white hover:underline"
                 >
                   {comment.author.name}

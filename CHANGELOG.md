@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.13.12] - 2026-12-16
+
+### Changed
+- **Lighter Browsing & Lower Data Usage**: Disabled automatic background pre-loading of every movie, TV show, person, and collection card while scrolling so pages only load details when you actually click them, reducing unnecessary network traffic.
+
+---
+
 ## [2.13.11] - 2026-12-14
 
 ### Changed

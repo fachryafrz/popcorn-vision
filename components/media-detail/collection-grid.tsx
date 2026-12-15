@@ -30,6 +30,7 @@ export default function CollectionGrid({
             <Link
               key={part.id}
               href={`/movie/${part.id}`}
+              prefetch={false}
               onClick={() => onPartClick?.(part.id)}
               className="group border-zinc-850 flex cursor-pointer flex-col gap-2 rounded-2xl border bg-zinc-900/45 p-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-800 hover:bg-zinc-900/80"
             >
