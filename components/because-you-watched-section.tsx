@@ -82,6 +82,7 @@ export default function BecauseYouWatchedSection({
               : "Based on your watchlist:"}{" "}
             <Link
               href={`/${seed.mediaType}/${seed.mediaId}`}
+              prefetch={false}
               className="text-primary hover:underline underline-offset-4"
             >
               {seed.title}

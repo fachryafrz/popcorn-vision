@@ -300,6 +300,7 @@ export default function DetailsPanel({
                 <Link
                   key={msg._id}
                   href={`/${msg.sharedMediaType}/${msg.sharedMediaId}`}
+                  prefetch={false}
                   className="border-zinc-850 hover:border-zinc-650 aspect-2/3 cursor-pointer overflow-hidden rounded-lg border bg-zinc-900 shadow-inner transition-colors"
                   title={msg.sharedMediaTitle}
                 >

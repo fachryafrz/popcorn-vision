@@ -81,6 +81,7 @@ export default function CollectionsSection() {
                 <SwiperSlide key={collection.id} className="py-1">
                   <Link
                     href={`/collection/${collection.id}`}
+                    prefetch={false}
                     className="group relative block aspect-video w-full overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900 shadow-lg transition-all duration-300 hover:border-zinc-600/80 hover:shadow-2xl"
                   >
                     <MediaImage

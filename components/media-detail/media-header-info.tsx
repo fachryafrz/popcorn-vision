@@ -59,6 +59,7 @@ export default function MediaHeaderInfo({
             <Link
               key={g.id}
               href={`/search?mode=discover&type=${mediaType}&genre=${g.id}`}
+              prefetch={false}
               className="hover:border-primary/50 hover:bg-primary/15 rounded-xl border border-zinc-800/80 bg-zinc-900/60 px-3 py-1 text-xs font-semibold text-zinc-300 backdrop-blur-sm transition-colors hover:text-white"
             >
               {g.name}

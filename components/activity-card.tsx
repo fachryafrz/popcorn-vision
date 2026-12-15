@@ -151,6 +151,7 @@ export default function ActivityCard({
       <span className="inline-flex items-center gap-1.5 flex-wrap">
         <Link
           href={`/@${activity.user.username}`}
+          prefetch={false}
           className="hover:text-primary font-bold text-white transition-colors"
         >
           {activity.user.name}
@@ -162,6 +163,7 @@ export default function ActivityCard({
     const mediaLink = (
       <Link
         href={`/${activity.mediaType}/${activity.mediaId}`}
+        prefetch={false}
         className="hover:text-primary inline-flex items-center gap-0.5 font-semibold text-zinc-200 italic transition-colors"
       >
         {activity.title}
@@ -261,6 +263,7 @@ export default function ActivityCard({
           <div className="border-zinc-850/50 mt-4 flex max-w-md gap-3.5 rounded-xl border bg-zinc-950/20 p-2.5">
             <Link
               href={`/${activity.mediaType}/${activity.mediaId}`}
+              prefetch={false}
               className="aspect-2/3 w-14 shrink-0 overflow-hidden rounded-lg bg-zinc-900"
             >
               <MediaImage
@@ -272,6 +275,7 @@ export default function ActivityCard({
             <div className="flex min-w-0 flex-col justify-center">
               <Link
                 href={`/${activity.mediaType}/${activity.mediaId}`}
+                prefetch={false}
                 className="hover:text-primary truncate text-xs font-bold text-white transition-colors"
               >
                 {activity.title}

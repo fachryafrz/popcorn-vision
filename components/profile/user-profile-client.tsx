@@ -141,7 +141,7 @@ function CommentItem({ item }: { item: CommentGroupItem }) {
 
   return (
     <div className="flex gap-4 p-5 rounded-2xl border border-zinc-900 bg-zinc-900/10 backdrop-blur-md">
-      <Link href={`/${item.mediaType}/${item.mediaId}`} className="relative h-24 w-16 shrink-0 overflow-hidden rounded-xl border border-zinc-800 shadow-md">
+      <Link href={`/${item.mediaType}/${item.mediaId}`} prefetch={false} className="relative h-24 w-16 shrink-0 overflow-hidden rounded-xl border border-zinc-800 shadow-md">
         {mediaPosterPath ? (
           <img
             src={`https://image.tmdb.org/t/p/w200${mediaPosterPath}`}
@@ -160,7 +160,7 @@ function CommentItem({ item }: { item: CommentGroupItem }) {
             <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block">
               Comments on
             </span>
-            <Link href={`/${item.mediaType}/${item.mediaId}`} className="hover:text-primary block text-sm font-black text-white truncate">
+            <Link href={`/${item.mediaType}/${item.mediaId}`} prefetch={false} className="hover:text-primary block text-sm font-black text-white truncate">
               {mediaTitle}
             </Link>
           </div>

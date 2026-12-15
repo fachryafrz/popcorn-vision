@@ -234,6 +234,7 @@ function HeroSlide({
                 <Link
                   key={genre.id}
                   href={`/search?mode=discover&type=${media.media_type || "movie"}&genre=${genre.id}`}
+                  prefetch={false}
                   className="hover:border-primary/50 hover:bg-primary/15 rounded-xl border border-zinc-800/80 bg-zinc-900/60 px-3 py-1 text-xs font-semibold text-zinc-300 backdrop-blur-sm transition-colors hover:text-white"
                 >
                   {genre.name}
@@ -279,7 +280,7 @@ function HeroSlide({
           <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               href={`/${media.media_type || "movie"}/${media.id}?playTab=watch`}
-              prefetch={true}
+              prefetch={false}
               className="hover:bg-primary bg-primary inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white transition-all hover:scale-105 active:scale-98 sm:px-8 sm:py-4 sm:text-base"
             >
               <Play className="h-5 w-5 fill-current" />
@@ -288,7 +289,7 @@ function HeroSlide({
 
             <Link
               href={`/${media.media_type || "movie"}/${media.id}`}
-              prefetch={true}
+              prefetch={false}
               className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-700 bg-black/40 px-5 py-3.5 text-sm font-semibold text-zinc-300 backdrop-blur-sm transition-all hover:scale-105 hover:bg-zinc-900 hover:text-white active:scale-98 sm:px-6 sm:py-4 sm:text-base"
             >
               <Info className="h-5 w-5" />

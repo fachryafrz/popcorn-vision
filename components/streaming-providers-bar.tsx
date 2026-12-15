@@ -158,6 +158,7 @@ export default function StreamingProvidersBar() {
           <SwiperSlide key={provider.provider_id} className="w-auto!">
             <Link
               href={`/search?providerId=${provider.provider_id}`}
+              prefetch={false}
               className="group flex h-14 shrink-0 items-center gap-3.5 rounded-2xl border border-zinc-800/80 bg-zinc-900/70 px-4 py-2.5 pl-2 backdrop-blur-sm transition-all duration-200 hover:border-zinc-700 hover:bg-zinc-800/90 active:scale-95 sm:h-16 sm:px-5 sm:pl-3"
             >
               <img

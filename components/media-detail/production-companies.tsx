@@ -38,6 +38,7 @@ export default function ProductionCompanies({
                 ? `/company/${c.id}`
                 : `/search?type=${mediaType}&company=${encodeURIComponent(c.name)}`
             }
+            prefetch={false}
             title={c.name}
             className={cn(
               "group flex aspect-4/3 w-28 cursor-pointer items-center justify-center rounded-2xl p-3.5 transition-all duration-200 active:scale-95 sm:w-32 sm:p-4",

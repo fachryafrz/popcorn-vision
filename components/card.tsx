@@ -158,7 +158,7 @@ export default function Card({
         {/* Clickable overlay link */}
         <Link
           href={href}
-          prefetch={true}
+          prefetch={false}
           className="absolute inset-0 z-10 cursor-pointer"
           aria-label={`View ${media.title || media.name}`}
         />
@@ -251,7 +251,7 @@ export default function Card({
       <div className="relative flex flex-col gap-1 px-1">
         <Link
           href={href}
-          prefetch={true}
+          prefetch={false}
           className="group-hover:text-primary line-clamp-1 text-sm font-semibold text-white transition-colors"
         >
           {media.title || media.name}

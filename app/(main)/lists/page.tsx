@@ -165,6 +165,7 @@ export default function ListsPage() {
           <Link
             key={list._id}
             href={`/lists/${list._id}`}
+            prefetch={false}
             className="group block"
           >
             <Card className="h-full rounded-3xl border border-zinc-800 bg-zinc-900/30 transition-all hover:border-zinc-700 hover:bg-zinc-900/60">

@@ -76,6 +76,7 @@ export default function ListHeader({
                 by{" "}
                 <Link
                   href={`/@${creator.username}`}
+                  prefetch={false}
                   className="font-bold text-zinc-400 hover:text-white"
                 >
                   @{creator.username}

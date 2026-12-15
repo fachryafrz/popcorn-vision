@@ -176,6 +176,7 @@ export default function ChatWorkspace({
           ) : (
             <Link
               href={`/@${activeChat.friend?.username}`}
+              prefetch={false}
               className="flex items-center gap-3 transition-opacity hover:opacity-85"
             >
               <div className="relative">
@@ -528,6 +529,7 @@ export default function ChatWorkspace({
                               <div className="grid grid-cols-2 border-t border-zinc-900 bg-zinc-900/30 text-[9px] font-bold tracking-wider uppercase">
                                 <Link
                                   href={`/${msg.sharedMediaType}/${msg.sharedMediaId}`}
+                                  prefetch={false}
                                   className="cursor-pointer border-r border-zinc-900 py-2.5 text-center text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-white"
                                 >
                                   Details

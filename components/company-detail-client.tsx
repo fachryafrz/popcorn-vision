@@ -283,6 +283,7 @@ export default function CompanyDetailClient({
                       Parent Company:{" "}
                       <Link
                         href={`/company/${company.parent_company.id}`}
+                        prefetch={false}
                         className="font-medium text-red-400 hover:underline"
                       >
                         {company.parent_company.name}
