@@ -217,6 +217,7 @@ export default function ChatWorkspace({
             <Search className="text-zinc-650 absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2" />
             <input
               type="text"
+              autoComplete="off"
               placeholder="Search messages..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

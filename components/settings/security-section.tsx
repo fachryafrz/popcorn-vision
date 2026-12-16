@@ -143,6 +143,7 @@ export default function SecuritySection({
               type="password"
               required={!isPasswordDisabled}
               disabled={isPasswordDisabled}
+              autoComplete="current-password"
               placeholder="••••••••"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
@@ -158,6 +159,7 @@ export default function SecuritySection({
               type="password"
               required={!isPasswordDisabled}
               disabled={isPasswordDisabled}
+              autoComplete="new-password"
               placeholder="••••••••"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
@@ -173,6 +175,7 @@ export default function SecuritySection({
               type="password"
               required={!isPasswordDisabled}
               disabled={isPasswordDisabled}
+              autoComplete="new-password"
               placeholder="••••••••"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}

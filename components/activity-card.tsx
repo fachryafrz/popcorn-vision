@@ -329,6 +329,7 @@ export default function ActivityCard({
                 <form onSubmit={handleAddComment} className="flex gap-2">
                   <input
                     type="text"
+                    autoComplete="off"
                     placeholder="Write a comment..."
                     value={commentText}
                     onChange={(e) => setCommentText(e.target.value)}

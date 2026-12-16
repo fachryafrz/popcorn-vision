@@ -138,6 +138,7 @@ function ResetPasswordForm() {
               <Input
                 type="password"
                 required
+                autoComplete="new-password"
                 placeholder="••••••••"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
@@ -157,6 +158,7 @@ function ResetPasswordForm() {
               <Input
                 type="password"
                 required
+                autoComplete="new-password"
                 placeholder="••••••••"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}

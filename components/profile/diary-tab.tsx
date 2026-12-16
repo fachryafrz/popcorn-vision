@@ -112,6 +112,7 @@ export function DiaryTab({
         <Search className="absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
         <input
           type="text"
+          autoComplete="off"
           placeholder="Search diary by title..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}

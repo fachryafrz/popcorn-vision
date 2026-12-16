@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.13.13] - 2026-12-16
+
+### Improved
+- **Cleaner Search & Input Experience**: Disabled distracting browser autofill popups across search bars, filters, chats, comments, and profile inputs while keeping password manager support active on sign-in and password forms.
+
+---
+
 ## [2.13.12] - 2026-12-16
 
 ### Changed
