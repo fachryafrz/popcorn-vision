@@ -117,6 +117,7 @@ export default function RegionSelect({
           <Search className="absolute left-5 h-3.5 w-3.5 text-zinc-500" />
           <input
             type="text"
+            autoComplete="off"
             placeholder="Search region or code..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}

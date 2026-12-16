@@ -68,6 +68,7 @@ function CommandDialog({
 
 function CommandInput({
   className,
+  autoComplete = "off",
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
@@ -75,6 +76,7 @@ function CommandInput({
       <InputGroup className="h-9 bg-input/50">
         <CommandPrimitive.Input
           data-slot="command-input"
+          autoComplete={autoComplete}
           className={cn(
             "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
             className

@@ -21,10 +21,31 @@ export const CHANGELOG_MILESTONES: readonly ChangelogMilestone[] = [
   // --- 2026 Milestones ---
   // ==========================================
   {
+    version: "2.13.13",
+    title: "Cleaner Search & Input Experience",
+    releaseDate: "2026-12-16",
+    isLatest: true,
+    summary:
+      "Removes distracting browser autofill suggestions from search, filter, and social inputs while preserving password manager support where needed.",
+    changes: [
+      {
+        type: "ui",
+        title: "Autofill-Free Search & Filters",
+        description:
+          "Disabled browser autofill popups across search bars, discovery filters, chat, and comment inputs for a cleaner typing experience.",
+      },
+      {
+        type: "ui",
+        title: "Preserved Sign-In & Password Support",
+        description:
+          "Kept standard browser password manager support intact on sign-in, sign-up, and password update forms.",
+      },
+    ],
+  },
+  {
     version: "2.13.12",
     title: "Lighter Browsing & Lower Data Usage",
     releaseDate: "2026-12-16",
-    isLatest: true,
     summary:
       "Reduces unnecessary background network requests while scrolling through movie, TV show, and profile feeds.",
     changes: [

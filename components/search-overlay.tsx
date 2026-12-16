@@ -269,6 +269,7 @@ export function SearchOverlay() {
           <input
             ref={inputRef}
             type="text"
+            autoComplete="off"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);

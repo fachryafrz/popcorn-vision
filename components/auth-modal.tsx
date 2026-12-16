@@ -336,6 +336,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                   <Input
                     type="text"
                     required
+                    autoComplete="name"
                     placeholder="John Doe"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -355,6 +356,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                   <Input
                     type="text"
                     required
+                    autoComplete="username"
                     placeholder="johndoe"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
@@ -382,6 +384,9 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
               <Input
                 type={mode === "signup" || mode === "forgot" ? "email" : "text"}
                 required
+                autoComplete={
+                  mode === "signup" || mode === "forgot" ? "email" : "username"
+                }
                 placeholder={
                   mode === "login"
                     ? "you@example.com or username"
@@ -421,6 +426,9 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                 <Input
                   type="password"
                   required
+                  autoComplete={
+                    mode === "signup" ? "new-password" : "current-password"
+                  }
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
