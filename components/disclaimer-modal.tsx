@@ -78,6 +78,7 @@ export default function DisclaimerModal() {
             Learn more in our{" "}
             <Link
               href="/privacy"
+              prefetch={false}
               className="text-primary underline underline-offset-2 hover:text-primary/80"
             >
               Privacy Policy
@@ -85,6 +86,7 @@ export default function DisclaimerModal() {
             and{" "}
             <Link
               href="/terms"
+              prefetch={false}
               className="text-primary underline underline-offset-2 hover:text-primary/80"
             >
               Terms of Service

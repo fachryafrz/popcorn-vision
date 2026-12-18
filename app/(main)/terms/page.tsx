@@ -18,6 +18,7 @@ export default function TermsPage() {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-800/80 pb-5">
           <Link
             href="/"
+            prefetch={false}
             className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-2 text-xs font-semibold text-zinc-200 backdrop-blur-md transition-colors hover:bg-black/75 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -27,6 +28,7 @@ export default function TermsPage() {
           <div className="flex items-center gap-3 text-xs">
             <Link
               href="/privacy"
+              prefetch={false}
               className="font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
             >
               Privacy Policy

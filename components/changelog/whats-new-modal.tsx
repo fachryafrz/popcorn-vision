@@ -84,6 +84,7 @@ export default function WhatsNewModal() {
             render={
               <Link
                 href="/changelog"
+                prefetch={false}
                 onClick={handleClose}
                 className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-primary hover:bg-primary/90 text-white py-5 text-sm font-semibold"
               />

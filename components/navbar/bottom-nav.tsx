@@ -92,6 +92,7 @@ export function BottomNav() {
           {/* 1. Home */}
           <Link
             href="/"
+            prefetch={false}
             className={cn(
               "group relative flex flex-1 flex-col items-center justify-center gap-1 py-1 text-xs font-medium transition-all duration-200",
               isHomeActive
@@ -115,6 +116,7 @@ export function BottomNav() {
           {/* 2. Lists */}
           <Link
             href="/lists"
+            prefetch={false}
             className={cn(
               "group relative flex flex-1 flex-col items-center justify-center gap-1 py-1 text-xs font-medium transition-all duration-200",
               isListsActive
@@ -138,6 +140,7 @@ export function BottomNav() {
           {/* 3. Search (Center) */}
           <Link
             href="/search"
+            prefetch={false}
             className={cn(
               "group relative flex flex-1 flex-col items-center justify-center gap-1 py-1 text-xs font-medium transition-all duration-200",
               isSearchActive
@@ -166,6 +169,7 @@ export function BottomNav() {
           {/* 4. Chats */}
           <Link
             href={isLoggedIn ? "/chat" : "#"}
+            prefetch={false}
             onClick={(e) => {
               if (!isLoggedIn) {
                 e.preventDefault();
@@ -268,6 +272,7 @@ export function BottomNav() {
               {/* Profile Overview Card */}
               <Link
                 href={`/@${username}`}
+                prefetch={false}
                 onClick={() => setIsProfileDrawerOpen(false)}
                 className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-3.5 transition-all hover:bg-zinc-900 active:scale-98"
               >
@@ -304,6 +309,7 @@ export function BottomNav() {
                 {/* Feed */}
                 <Link
                   href="/feed"
+                  prefetch={false}
                   onClick={() => setIsProfileDrawerOpen(false)}
                   className="flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border border-zinc-800/60 bg-zinc-900/40 px-4 py-3 text-left text-sm font-semibold text-zinc-200 transition-all hover:bg-zinc-900 hover:text-white active:scale-98"
                 >
@@ -322,6 +328,7 @@ export function BottomNav() {
                 {/* Settings */}
                 <Link
                   href="/settings"
+                  prefetch={false}
                   onClick={() => setIsProfileDrawerOpen(false)}
                   className="flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border border-zinc-800/60 bg-zinc-900/40 px-4 py-3 text-left text-sm font-semibold text-zinc-200 transition-all hover:bg-zinc-900 hover:text-white active:scale-98"
                 >
@@ -341,6 +348,7 @@ export function BottomNav() {
                 {(userRole === "owner" || userRole === "admin") && (
                   <Link
                     href="/admin/users"
+                    prefetch={false}
                     onClick={() => setIsProfileDrawerOpen(false)}
                     className="flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-left text-sm font-semibold text-amber-300 transition-all hover:bg-amber-500/20 active:scale-98"
                   >

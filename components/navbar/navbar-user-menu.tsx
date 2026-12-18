@@ -68,6 +68,7 @@ export function NavbarUserMenu({
       >
         <Link
           href={`/@${user.username}`}
+          prefetch={false}
           onClick={() => setDropdownMenuOpen(false)}
           className="mb-1 flex h-fit w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left hover:bg-zinc-900"
         >
@@ -95,6 +96,7 @@ export function NavbarUserMenu({
           >
             <Link
               href="/admin/users"
+              prefetch={false}
               onClick={() => setDropdownMenuOpen(false)}
               className="flex w-full items-center px-3 py-2"
             >
@@ -109,6 +111,7 @@ export function NavbarUserMenu({
         >
           <Link
             href="/settings"
+            prefetch={false}
             onClick={() => setDropdownMenuOpen(false)}
             className="flex w-full items-center px-3 py-2"
           >
