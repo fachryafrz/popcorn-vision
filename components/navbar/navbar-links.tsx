@@ -61,6 +61,7 @@ export function NavbarLinks() {
         <Link
           key={link.href}
           href={link.requireAuth && !isLoggedIn ? "#" : link.href}
+          prefetch={false}
           onClick={(e) => {
             if (link.requireAuth && !isLoggedIn) {
               e.preventDefault();

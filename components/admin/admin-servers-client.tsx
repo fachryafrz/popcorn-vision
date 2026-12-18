@@ -47,6 +47,7 @@ export function AdminServersClient() {
         </p>
         <Link
           href="/"
+          prefetch={false}
           className="bg-primary hover:bg-primary/90 inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-bold text-white transition-all hover:scale-105 active:scale-95"
         >
           Back to Home

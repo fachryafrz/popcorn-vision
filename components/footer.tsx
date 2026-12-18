@@ -24,16 +24,17 @@ export default function Footer() {
       <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-zinc-600">
         <Link
           href="/changelog"
+          prefetch={false}
           className="transition-colors hover:text-zinc-400"
         >
           Changelog
         </Link>
         <span className="h-1 w-1 rounded-full bg-zinc-800" />
-        <Link href="/privacy" className="transition-colors hover:text-zinc-400">
+        <Link href="/privacy" prefetch={false} className="transition-colors hover:text-zinc-400">
           Privacy Policy
         </Link>
         <span className="h-1 w-1 rounded-full bg-zinc-800" />
-        <Link href="/terms" className="transition-colors hover:text-zinc-400">
+        <Link href="/terms" prefetch={false} className="transition-colors hover:text-zinc-400">
           Terms & Conditions
         </Link>
       </div>
@@ -43,6 +44,7 @@ export default function Footer() {
       </p>
       <Link
         href="/changelog"
+        prefetch={false}
         className="text-[11px] font-medium text-zinc-600 transition-colors hover:text-zinc-400"
         aria-label={`View release notes for version ${siteConfig.version}`}
       >

@@ -21,10 +21,37 @@ export const CHANGELOG_MILESTONES: readonly ChangelogMilestone[] = [
   // --- 2026 Milestones ---
   // ==========================================
   {
+    version: "2.13.14",
+    title: "Lighter Browsing & Smarter Caching",
+    releaseDate: "2026-12-19",
+    isLatest: true,
+    summary:
+      "Further reduces unnecessary background requests by turning off remaining menu pre-loads, caching logos and icons longer, and trimming idle account and notification checks.",
+    changes: [
+      {
+        type: "perf",
+        title: "No Background Menu Pre-Loading",
+        description:
+          "Disabled automatic background pre-loading on remaining navigation bars, drawers, footers, modals, and static pages so content only loads when you visit it.",
+      },
+      {
+        type: "perf",
+        title: "Longer Icon & Logo Caching",
+        description:
+          "Improved browser caching for logos, favicons, and app manifest assets so repeat visits feel snappier and make fewer repeat requests.",
+      },
+      {
+        type: "perf",
+        title: "Fewer Background Account & Push Checks",
+        description:
+          "Eliminated redundant notification setup checks on page load and stopped automatic account re-checks every time you return to a browser tab.",
+      },
+    ],
+  },
+  {
     version: "2.13.13",
     title: "Cleaner Search & Input Experience",
     releaseDate: "2026-12-16",
-    isLatest: true,
     summary:
       "Removes distracting browser autofill suggestions from search, filter, and social inputs while preserving password manager support where needed.",
     changes: [

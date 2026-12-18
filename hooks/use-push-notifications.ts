@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import { useMutation } from "convex/react";
 import { useQuery } from "convex-helpers/react/cache";
 import { api } from "@/convex/_generated/api";
@@ -27,8 +27,22 @@ function getStoredEndpoint(): string | null {
   );
 }
 
+const emptySubscribe = () => () => {};
+
+function getPushSupportSnapshot(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    "serviceWorker" in navigator &&
+    "PushManager" in window
+  );
+}
+
 export function usePushNotifications(isLoggedIn: boolean) {
-  const [isSupported, setIsSupported] = useState<boolean>(false);
+  const isSupported = useSyncExternalStore(
+    emptySubscribe,
+    getPushSupportSnapshot,
+    () => false,
+  );
   const [permission, setPermission] = useState<NotificationPermission>("default");
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [currentDeviceEndpoint, setCurrentDeviceEndpoint] = useState<string | null>(null);
@@ -46,35 +60,51 @@ export function usePushNotifications(isLoggedIn: boolean) {
   );
 
   useEffect(() => {
-    if (typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window) {
-      const handleMount = async () => {
-        setIsSupported(true);
-        setPermission(Notification.permission);
+    if (!isSupported) return;
 
-        try {
-          await navigator.serviceWorker.register('/sw.js');
-          const registration = await navigator.serviceWorker.ready;
-          const subscription = await registration.pushManager.getSubscription();
-          if (subscription) {
-            setCurrentDeviceEndpoint(subscription.endpoint);
-            localStorage.setItem(STORAGE_KEYS.PUSH_ENDPOINT, subscription.endpoint);
-          } else {
-            const stored = getStoredEndpoint();
-            if (stored) {
-              setCurrentDeviceEndpoint(stored);
-            }
-          }
-        } catch (err) {
-          console.error("Error checking push subscription on mount:", err);
+    let active = true;
+    const checkExistingSubscription = async () => {
+      try {
+        const currentPermission = Notification.permission;
+        const registration = isLoggedIn
+          ? await navigator.serviceWorker.getRegistration("/")
+          : undefined;
+        const subscription = registration
+          ? await registration.pushManager.getSubscription()
+          : null;
+        if (!active) return;
+
+        setPermission(currentPermission);
+
+        if (!isLoggedIn) return;
+
+        if (subscription) {
+          setCurrentDeviceEndpoint(subscription.endpoint);
+          localStorage.setItem(STORAGE_KEYS.PUSH_ENDPOINT, subscription.endpoint);
+        } else {
           const stored = getStoredEndpoint();
           if (stored) {
             setCurrentDeviceEndpoint(stored);
           }
         }
-      };
-      handleMount();
-    }
-  }, []);
+      } catch (err) {
+        console.error("Error checking push subscription on mount:", err);
+        if (!active) return;
+        setPermission(Notification.permission);
+        if (isLoggedIn) {
+          const stored = getStoredEndpoint();
+          if (stored) {
+            setCurrentDeviceEndpoint(stored);
+          }
+        }
+      }
+    };
+
+    checkExistingSubscription();
+    return () => {
+      active = false;
+    };
+  }, [isSupported, isLoggedIn]);
 
   const subscribe = useCallback(async () => {
     if (!isSupported) {
@@ -100,7 +130,10 @@ export function usePushNotifications(isLoggedIn: boolean) {
         return false;
       }
 
-      const registration = await navigator.serviceWorker.register("/sw.js");
+      const registration = await navigator.serviceWorker.register("/sw.js", {
+        scope: "/",
+        updateViaCache: "all",
+      });
       await navigator.serviceWorker.ready;
 
       let subscription = await registration.pushManager.getSubscription();
@@ -148,9 +181,10 @@ export function usePushNotifications(isLoggedIn: boolean) {
 
     try {
       setIsLoading(true);
-      await navigator.serviceWorker.register('/sw.js');
-      const registration = await navigator.serviceWorker.ready;
-      const subscription = await registration.pushManager.getSubscription();
+      const registration = await navigator.serviceWorker.getRegistration("/");
+      const subscription = registration
+        ? await registration.pushManager.getSubscription()
+        : null;
 
       if (subscription) {
         await subscription.unsubscribe();
