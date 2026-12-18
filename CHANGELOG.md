@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.13.14] - 2026-12-19
+
+### Improved
+- **Even Lighter Browsing & Faster Repeat Visits**: Stopped background pre-loading on navigation menus, footers, modals, and static pages so pages only load when you open them.
+- **Better Static Asset Caching**: Logos, icons, and app metadata now stay cached longer in your browser, reducing repeat downloads on every visit.
+- **Fewer Background Checks**: Reduced unnecessary background notification and account checks when switching browser tabs or opening pages as a guest.
+
+---
+
 ## [2.13.13] - 2026-12-16
 
 ### Improved
