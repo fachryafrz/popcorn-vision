@@ -273,29 +273,29 @@ Before starting work on any task, read the corresponding documentation:
 
 ### 5. Git Branching & Project Versioning (SemVer `MAJOR.MINOR.PATCH`)
 - **Branch Strategy:**
-  - `master`: Main production branch (always stable).
+  - `main`: Main production branch (always stable).
   - `develop`: Primary integration/development branch.
   - Do not create permanent branches for versions (e.g. `version/1.2.0`). Use Git Tags (`vMAJOR.MINOR.PATCH`) for release snapshots.
 - **Branch Naming (Kebab-case):**
   - `feature/<feature-name>` & `fix/<bug-name>` (branch from & merge to `develop`).
-  - `hotfix/<issue-name>` (branch from `master`, merge to `master` with `--no-ff`, and sync back to `develop`).
+  - `hotfix/<issue-name>` (branch from `main`, merge to `main` with `--no-ff`, and sync back to `develop`).
   - `release/<version>` (optional, only when separate stabilization/QA is required).
 - **Merge Strategy:**
   - `feature/*` / `fix/*` → `develop`: Squash & Merge / Rebase.
-  - `develop` → `master`: Merge Commit (`--no-ff`).
+  - `develop` → `main`: Merge Commit (`--no-ff`).
 - **Versioning Scheme:** Use **Semantic Versioning (SemVer)** with the format **`MAJOR.MINOR.PATCH`** (e.g. `2.5.2`).
   - **MAJOR:** Major changes / breaking changes.
   - **MINOR:** New backward-compatible features.
   - **PATCH:** Backward-compatible bug fixes or minor corrections.
-- **Release-Only Version Updates:** Only update project version in `develop` when preparing for a release/publish, then merge into `master` (no release tags needed for web).
+- **Release-Only Version Updates:** Only update project version in `develop` when preparing for a release/publish, then merge into `main` (no release tags needed for web).
 - **Release Flow (Web):**
-  - Normal: `feature/*` → `develop` (bump version) → `master`
-  - Hotfix: `hotfix/*` → `master` (bump patch) → `develop` (sync back)
-- **Version & Changelog Files:** When updating version (e.g. patch bump) and release notes, always update all three files together:
+  - Normal: `feature/*` → `develop` (bump version) → `main`
+  - Hotfix: `hotfix/*` → `main` (bump patch) → `develop` (sync back)
+- **Version & Changelog Files:** When updating version (e.g. patch bump) and release notes for either a Normal or Hotfix release, always update all three files together and complete the **Pre-Release Parity Checklist** in `.agents/rules/versioning.md` before committing:
   - `package.json` (`"version"`)
   - `CHANGELOG.md` (Keep a Changelog format, user-friendly non-technical language)
   - `data/changelog.ts` (in-app changelog milestones; set `isLatest: true` on the new version and remove it from the previous latest)
-- **AI Automation & Human Review:** The AI automates the end-to-end workflow (Implementation Plan, `feature/`/`fix/`/`hotfix/` branching, code execution, commit messages [outputting strictly codeblocks when requested], release version bumps, and `--no-ff` merge into `master`) while presenting all plans and changes for user review and approval.
+- **AI Automation & Human Review:** The AI automates the end-to-end workflow (Implementation Plan, `feature/`/`fix/`/`hotfix/` branching, code execution, commit messages [outputting strictly codeblocks when requested], release version bumps, and `--no-ff` merge into `main`) while presenting all plans and changes for user review and approval.
 
 ### 6. No Hardcoded Fallback Anti-Pattern (`||`)
 - **DO NOT hardcode values using `||` for fallbacks** (e.g. `val || "default"`).
