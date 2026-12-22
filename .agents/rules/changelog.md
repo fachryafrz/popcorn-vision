@@ -37,6 +37,6 @@ All changelogs and release notes presented to end users (such as the in-app `/ch
 ---
 
 ## 🛡️ Mandatory Dual Changelog Synchronization
-Whenever a version bump or release occurs, synchronize both changelog files:
+Whenever a version bump or release occurs (**both Normal and Hotfix releases**), synchronize both changelog files and verify the Pre-Release Parity Checklist in `.agents/rules/versioning.md` before committing:
 1. `CHANGELOG.md`: Markdown release notes adhering to *Keep a Changelog* standards.
-2. In-app changelog data file (e.g. `data/changelog.ts`): Powers in-app *What's New* dialogs and `/changelog` pages. Set `isLatest: true` on the new version and remove it from previous versions.
+2. In-app changelog data file (`data/changelog.ts`): Powers in-app *What's New* dialogs and `/changelog` pages. Set `isLatest: true` on the new version and remove it from previous versions.
