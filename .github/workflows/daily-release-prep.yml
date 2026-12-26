@@ -1,0 +1,119 @@
+name: Daily Release Prep
+
+on:
+  schedule:
+    # 23:00 WIB (UTC+7) = 16:00 UTC
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+    inputs:
+      force_bump:
+        description: "Override SemVer bump level"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-release-prep
+  cancel-in-progress: true
+
+jobs:
+  prepare-release:
+    name: Prepare Daily Release PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 0
+
+      - name: Fetch main and develop branches
+        run: |
+          git fetch origin main:refs/remotes/origin/main
+          git fetch origin develop:refs/remotes/origin/develop
+
+      - name: Reset release/daily branch from origin/develop
+        run: git checkout -B release/daily origin/develop
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Prepare version bump and Indonesian changelog
+        id: prep
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node scripts/release/prepare-release.mjs \
+            --base=origin/main \
+            --head=origin/develop \
+            --force-bump="${{ inputs.force_bump || 'auto' }}" \
+            --pr-body-file="${{ runner.temp }}/release-pr-body.md"
+
+      - name: Install dependencies for CI verification
+        if: steps.prep.outputs.should_release == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Run TypeScript typecheck
+        if: steps.prep.outputs.should_release == 'true'
+        run: pnpm exec tsc --noEmit
+
+      - name: Run ESLint check
+        if: steps.prep.outputs.should_release == 'true'
+        run: pnpm lint
+
+      - name: Run release automation unit tests
+        if: steps.prep.outputs.should_release == 'true'
+        run: node --test scripts/release/__tests__/release.test.mjs
+
+      - name: Commit and push release/daily branch
+        if: steps.prep.outputs.should_release == 'true'
+        env:
+          VERSION: ${{ steps.prep.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json CHANGELOG.md data/changelog.ts
+          git commit -m "chore(release): v${VERSION}"
+          git push --force origin release/daily
+
+      - name: Create or update Release PR
+        if: steps.prep.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TITLE: ${{ steps.prep.outputs.pr_title }}
+          PR_BODY_FILE: ${{ steps.prep.outputs.pr_body_file }}
+        run: |
+          gh label create release --description "Automated daily release PR" --color "0E8A16" --force || true
+          EXISTING_PR=$(gh pr list --base main --head release/daily --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            echo "Updating existing Release PR #$EXISTING_PR"
+            gh pr edit "$EXISTING_PR" \
+              --title "$PR_TITLE" \
+              --body-file "$PR_BODY_FILE" \
+              --add-label "release"
+          else
+            echo "Creating new Release PR"
+            gh pr create \
+              --base main \
+              --head release/daily \
+              --title "$PR_TITLE" \
+              --body-file "$PR_BODY_FILE" \
+              --label "release"
+          fi

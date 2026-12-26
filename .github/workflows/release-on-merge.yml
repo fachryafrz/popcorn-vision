@@ -1,0 +1,86 @@
+name: Release on Merge
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - closed
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-on-merge
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Tag, Release & Sync Develop
+    if: >-
+      github.event.pull_request.merged == true &&
+      (
+        github.event.pull_request.head.ref == 'release/daily' ||
+        contains(github.event.pull_request.labels.*.name, 'release')
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Extract version and release notes
+        id: notes
+        run: node scripts/release/extract-release-notes.mjs
+
+      - name: Create and push Git tag
+        env:
+          TAG: ${{ steps.notes.outputs.tag }}
+        run: |
+          if git rev-parse "$TAG" >/dev/null 2>&1 || git ls-remote --tags origin "refs/tags/${TAG}" | grep -q "$TAG"; then
+            echo "Tag $TAG already exists, skipping tag creation."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$TAG" -m "Release $TAG"
+            git push origin "$TAG"
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.notes.outputs.tag }}
+          BODY_FILE: ${{ steps.notes.outputs.release_body_file }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "GitHub Release $TAG already exists, updating notes."
+            gh release edit "$TAG" --title "Popcorn Vision $TAG" --notes-file "$BODY_FILE"
+          else
+            gh release create "$TAG" \
+              --title "Popcorn Vision $TAG" \
+              --notes-file "$BODY_FILE"
+          fi
+
+      - name: Merge main back into develop
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin develop:refs/remotes/origin/develop
+          git checkout -B develop origin/develop
+          git merge --no-ff --no-edit origin/main
+          git push origin develop
+
+      - name: Delete release/daily branch
+        run: |
+          if git ls-remote --heads origin release/daily | grep -q release/daily; then
+            git push origin --delete release/daily
+          else
+            echo "Branch release/daily already deleted."
+          fi
