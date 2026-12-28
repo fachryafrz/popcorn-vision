@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.14.0] - 2026-12-28
+
+### Added
+- **Add playback skipping troubleshooting dialog**: Fitur Baru: Add playback skipping troubleshooting dialog.
+
+---
+
 ## [2.13.14] - 2026-12-19
 
 ### Improved
