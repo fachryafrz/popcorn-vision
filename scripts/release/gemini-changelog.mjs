@@ -1,19 +1,19 @@
 /**
- * Gemini 2.5 Flash Changelog Generator with Deterministic Indonesian Fallback
+ * Gemini 3.5 Flash-Lite Changelog Generator with Deterministic English Fallback
  * Zero external dependencies — uses native Node.js fetch.
  */
 
 const VALID_CHANGE_TYPES = new Set(["feat", "fix", "perf", "refactor", "ui"]);
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
-const TYPE_LABELS_ID = {
-  feat: "Fitur Baru",
-  ui: "Peningkatan Tampilan",
-  perf: "Peningkatan Performa",
-  fix: "Perbaikan Bug",
-  refactor: "Penyempurnaan Sistem",
+const TYPE_LABELS_EN = {
+  feat: "New Feature",
+  ui: "UI Improvement",
+  perf: "Performance Improvement",
+  fix: "Bug Fix",
+  refactor: "System Enhancement",
 };
 
 /**
@@ -39,7 +39,7 @@ function cleanCommitDescription(text) {
 }
 
 /**
- * Builds a deterministic Indonesian changelog without calling external APIs.
+ * Builds a deterministic English changelog without calling external APIs.
  * @param {Array<{ subject: string, classified: { type: "feat" | "fix" | "perf" | "refactor" | "ui", description: string } }>} relevantCommits
  * @param {string} version
  * @returns {{ title: string, summary: string, changes: Array<{ type: "feat" | "fix" | "perf" | "refactor" | "ui", title: string, description: string }>, source: "fallback" }}
@@ -61,7 +61,7 @@ export function buildFallbackChangelog(relevantCommits, version) {
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
 
-    const label = TYPE_LABELS_ID[type] ?? "Pembaruan";
+    const label = TYPE_LABELS_EN[type] ?? "Update";
     const shortTitle =
       cleaned.length > 60 ? `${cleaned.slice(0, 57).trim()}...` : cleaned;
 
@@ -75,9 +75,9 @@ export function buildFallbackChangelog(relevantCommits, version) {
   if (changes.length === 0) {
     changes.push({
       type: "refactor",
-      title: "Pembaruan & Pemeliharaan Aplikasi",
+      title: "App Updates & Maintenance",
       description:
-        "Penyempurnaan stabilitas dan pengalaman penggunaan di seluruh aplikasi.",
+        "Stability and usability improvements across the application.",
     });
   }
 
@@ -85,16 +85,16 @@ export function buildFallbackChangelog(relevantCommits, version) {
   const hasPerf = changes.some((c) => c.type === "perf");
   const hasUi = changes.some((c) => c.type === "ui");
 
-  let title = "Pembaruan & Perbaikan Harian";
+  let title = "Daily Updates & Fixes";
   if (hasFeat) {
-    title = "Fitur Baru & Penyempurnaan Pengalaman";
+    title = "New Features & Experience Improvements";
   } else if (hasPerf) {
-    title = "Peningkatan Performa & Stabilitas";
+    title = "Performance & Stability Improvements";
   } else if (hasUi) {
-    title = "Penyempurnaan Tampilan & Stabilitas";
+    title = "UI & Stability Improvements";
   }
 
-  const summary = `Pembaruan versi ${version} menghadirkan ${changes.length} peningkatan dan perbaikan untuk pengalaman menonton serta menjelajah yang lebih nyaman.`;
+  const summary = `Version ${version} brings ${changes.length} ${changes.length === 1 ? "improvement and fix" : "improvements and fixes"} for a smoother browsing and watching experience.`;
 
   return {
     title,
@@ -141,7 +141,7 @@ export function normalizeGeminiPayload(raw) {
 }
 
 /**
- * Generates user-friendly Indonesian release notes using Gemini 2.5 Flash,
+ * Generates user-friendly English release notes using Gemini 3.5 Flash-Lite,
  * falling back deterministically if API key is absent or request fails.
  *
  * @param {{
@@ -169,36 +169,36 @@ export async function generateReleaseNotes({
   const commitLines = relevantCommits
     .map(
       (c, idx) =>
-        `${idx + 1}. [${c.classified.type}] ${c.subject}${c.body ? `\n   Detail: ${c.body}` : ""}`
+        `${idx + 1}. [${c.classified.type}] ${c.subject}${c.body ? `\n   Details: ${c.body}` : ""}`
     )
     .join("\n");
 
-  const prompt = `Kamu adalah penulis catatan rilis (release notes) untuk aplikasi web Popcorn Vision (platform penemuan film & serial TV, watchlist, diary tontonan, rating, dan komunitas).
+  const prompt = `You are a release notes writer for the Popcorn Vision web application (a movie & TV show discovery, watchlist, viewing diary, rating, and community platform).
 
-Tugasmu: analisis daftar commit dan ringkasan diff berikut untuk rilis versi ${version} (${bumpType}), lalu hasilkan catatan rilis dalam **Bahasa Indonesia** yang natural, ringkas, hangat, dan berorientasi pada pengguna akhir.
+Your task: analyze the following commit list and diff summary for release version ${version} (${bumpType}), and generate release notes in **English** that are natural, concise, warm, and end-user oriented.
 
-ATURAN KETAT:
-1. DILARANG menyebut istilah teknis internal seperti nama library/framework (Next.js, React, Convex, Zustand, nuqs, Tailwind, ESLint, TypeScript), nama file/fungsi/hook, query database, AST, atau detail implementasi kode.
-2. Fokus pada manfaat nyata yang dirasakan pengguna (misalnya: "Mempercepat pemuatan halaman", "Memperbaiki tampilan daftar tontonan", "Menambahkan fitur baru...").
-3. Gunakan kategori \`type\` hanya dari daftar berikut: "feat", "fix", "perf", "refactor", "ui".
-4. Kembalikan HANYA JSON valid dengan skema:
+STRICT RULES:
+1. DO NOT mention internal technical terms such as library/framework names (Next.js, React, Convex, Zustand, nuqs, Tailwind, ESLint, TypeScript), file/function/hook names, database queries, AST, or code implementation details.
+2. Focus on real user-facing benefits (for example: "Faster page loading", "Improved watchlist layout", "Added a new feature...").
+3. Use \`type\` categories only from this list: "feat", "fix", "perf", "refactor", "ui".
+4. Return ONLY valid JSON matching this schema:
 {
-  "title": "Judul rilis singkat (maks 7 kata)",
-  "summary": "Ringkasan 1-2 kalimat untuk pengguna akhir.",
+  "title": "Short release title (max 7 words)",
+  "summary": "1-2 sentence summary for end users.",
   "changes": [
     {
       "type": "feat|fix|perf|refactor|ui",
-      "title": "Judul perubahan singkat (maks 6 kata)",
-      "description": "Penjelasan singkat manfaat bagi pengguna (1 kalimat jelas)."
+      "title": "Short change title (max 6 words)",
+      "description": "Brief explanation of the user benefit (1 clear sentence)."
     }
   ]
 }
 
-Daftar Commit:
+Commit List:
 ${commitLines}
 
-Ringkasan Perubahan File:
-${diffStat || "(tidak tersedia)"}`;
+Changed Files Summary:
+${diffStat || "(not available)"}`;
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 25000);
