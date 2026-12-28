@@ -25,6 +25,7 @@ import {
   MediaImagesData,
   TMDBImageItem,
 } from "./types";
+import PlaybackHelpDialog from "./playback-help-dialog";
 
 interface ServerSource {
   title: string;
@@ -144,6 +145,8 @@ export default function VideoPlayer({
             Watch {mediaType === "tv" ? "TV Show" : "Movie"}
           </button>
         </div>
+
+        {activeTab === "watch" && !isUnreleased && <PlaybackHelpDialog />}
       </div>
 
       {/* Video Player Display Layout */}

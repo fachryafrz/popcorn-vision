@@ -21,10 +21,25 @@ export const CHANGELOG_MILESTONES: readonly ChangelogMilestone[] = [
   // --- 2026 Milestones ---
   // ==========================================
   {
+    version: "2.14.0",
+    title: "Fitur Baru & Penyempurnaan Pengalaman",
+    releaseDate: "2026-12-28",
+    isLatest: true,
+    summary:
+      "Pembaruan versi 2.14.0 menghadirkan 1 peningkatan dan perbaikan untuk pengalaman menonton serta menjelajah yang lebih nyaman.",
+    changes: [
+      {
+        type: "feat",
+        title: "Add playback skipping troubleshooting dialog",
+        description:
+          "Fitur Baru: Add playback skipping troubleshooting dialog.",
+      },
+    ],
+  },
+  {
     version: "2.13.14",
     title: "Lighter Browsing & Smarter Caching",
     releaseDate: "2026-12-19",
-    isLatest: true,
     summary:
       "Further reduces unnecessary background requests by turning off remaining menu pre-loads, caching logos and icons longer, and trimming idle account and notification checks.",
     changes: [
