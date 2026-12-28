@@ -55,7 +55,7 @@ jobs:
           node-version: "22"
           cache: "pnpm"
 
-      - name: Prepare version bump and Indonesian changelog
+      - name: Prepare version bump and English changelog
         id: prep
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
