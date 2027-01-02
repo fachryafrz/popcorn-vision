@@ -162,7 +162,7 @@ function buildPrBody({
 - **Previous Version:** \`v${previousVersion}\`
 - **New Version:** \`v${nextVersion}\` (\`${bumpType}\`)
 - **Release Date (WIB):** ${releaseDate}
-- **Release Notes Source:** ${notes.source === "gemini" ? "Gemini 3.5 Flash-Lite" : "Deterministic Fallback"}
+- **Release Notes Source:** ${notes.source === "gemini" ? `Gemini (${notes.model})` : "Deterministic Fallback"}
 
 ### Summary
 > **${notes.title}**
