@@ -1,12 +1,24 @@
 /**
- * Gemini 3.5 Flash-Lite Changelog Generator with Deterministic English Fallback
+ * Gemini Changelog Generator with Ordered Backup Models & Deterministic English Fallback
  * Zero external dependencies — uses native Node.js fetch.
  */
 
 const VALID_CHANGE_TYPES = new Set(["feat", "fix", "perf", "refactor", "ui"]);
 
-const GEMINI_MODEL = "gemini-3.5-flash-lite";
-const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+export const GEMINI_MODELS = [
+  "gemini-3.5-flash-lite", // Primary: low latency
+  "gemini-3.8-flash", // Backup 1: workhorse model with separate capacity pool
+  "gemini-3.1-flash-lite", // Backup 2: previous Flash-Lite variant
+];
+
+/**
+ * Builds the Gemini generateContent endpoint URL for a specific model.
+ * @param {string} model
+ * @returns {string}
+ */
+function buildGeminiEndpoint(model) {
+  return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+}
 
 const TYPE_LABELS_EN = {
   feat: "New Feature",
@@ -141,8 +153,8 @@ export function normalizeGeminiPayload(raw) {
 }
 
 /**
- * Generates user-friendly English release notes using Gemini 3.5 Flash-Lite,
- * falling back deterministically if API key is absent or request fails.
+ * Generates user-friendly English release notes using Gemini 3 family models
+ * in priority order, falling back deterministically if API key is absent or all models fail.
  *
  * @param {{
  *   version: string,
@@ -150,9 +162,10 @@ export function normalizeGeminiPayload(raw) {
  *   relevantCommits: Array<{ hash?: string, subject: string, body?: string, classified: { type: "feat" | "fix" | "perf" | "refactor" | "ui", description: string } }>,
  *   diffStat?: string,
  *   apiKey?: string,
+ *   models?: readonly string[],
  *   fetchImpl?: typeof fetch,
  * }} options
- * @returns {Promise<{ title: string, summary: string, changes: Array<{ type: "feat" | "fix" | "perf" | "refactor" | "ui", title: string, description: string }>, source: "gemini" | "fallback" }>}
+ * @returns {Promise<{ title: string, summary: string, changes: Array<{ type: "feat" | "fix" | "perf" | "refactor" | "ui", title: string, description: string }>, source: "gemini" | "fallback", model?: string }>}
  */
 export async function generateReleaseNotes({
   version,
@@ -160,6 +173,7 @@ export async function generateReleaseNotes({
   relevantCommits,
   diffStat = "",
   apiKey = process.env.GEMINI_API_KEY,
+  models = GEMINI_MODELS,
   fetchImpl = fetch,
 }) {
   if (!apiKey || !apiKey.trim()) {
@@ -200,64 +214,77 @@ ${commitLines}
 Changed Files Summary:
 ${diffStat || "(not available)"}`;
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 25000);
+  for (const model of models) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 25000);
 
-  try {
-    const response = await fetchImpl(GEMINI_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey.trim(),
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.3,
-          responseMimeType: "application/json",
+    try {
+      const response = await fetchImpl(buildGeminiEndpoint(model), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey.trim(),
         },
-      }),
-    });
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.3,
+            responseMimeType: "application/json",
+          },
+        }),
+      });
 
-    if (!response.ok) {
+      if (!response.ok) {
+        console.warn(
+          `[gemini-changelog] Model ${model} returned HTTP ${response.status}.`
+        );
+        if (response.status === 401 || response.status === 403) {
+          break;
+        }
+        continue;
+      }
+
+      const data = await response.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
+      const text = rawText
+        .trim()
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/\s*```$/, "");
+
+      if (!text) {
+        console.warn(
+          `[gemini-changelog] Empty response from model ${model}.`
+        );
+        continue;
+      }
+
+      const parsed = JSON.parse(text);
+      const normalized = normalizeGeminiPayload(parsed);
+      if (!normalized) {
+        console.warn(
+          `[gemini-changelog] Invalid JSON schema from model ${model}.`
+        );
+        continue;
+      }
+
+      return {
+        ...normalized,
+        source: "gemini",
+        model,
+      };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
       console.warn(
-        `[gemini-changelog] Gemini API returned HTTP ${response.status}; using deterministic fallback.`
+        `[gemini-changelog] Model ${model} failed (${message}).`
       );
-      return buildFallbackChangelog(relevantCommits, version);
+    } finally {
+      clearTimeout(timeoutId);
     }
-
-    const data = await response.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
-    const text = rawText
-      .trim()
-      .replace(/^```(?:json)?\s*/i, "")
-      .replace(/\s*```$/, "");
-
-    if (!text) {
-      return buildFallbackChangelog(relevantCommits, version);
-    }
-
-    const parsed = JSON.parse(text);
-    const normalized = normalizeGeminiPayload(parsed);
-    if (!normalized) {
-      console.warn(
-        "[gemini-changelog] Invalid JSON schema from Gemini; using deterministic fallback."
-      );
-      return buildFallbackChangelog(relevantCommits, version);
-    }
-
-    return {
-      ...normalized,
-      source: "gemini",
-    };
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.warn(
-      `[gemini-changelog] Failed to call Gemini API (${message}); using deterministic fallback.`
-    );
-    return buildFallbackChangelog(relevantCommits, version);
-  } finally {
-    clearTimeout(timeoutId);
   }
+
+  console.warn(
+    "[gemini-changelog] All Gemini models unavailable; using deterministic fallback."
+  );
+  return buildFallbackChangelog(relevantCommits, version);
 }

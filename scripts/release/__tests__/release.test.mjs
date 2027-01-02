@@ -297,7 +297,11 @@ describe("gemini changelog & fallback", () => {
   });
 
   it("falls back cleanly when Gemini API fails or returns HTTP error", async () => {
-    const failingFetch = async () => ({ ok: false, status: 503 });
+    const calledUrls = [];
+    const failingFetch = async (url) => {
+      calledUrls.push(String(url));
+      return { ok: false, status: 503 };
+    };
 
     const result = await generateReleaseNotes({
       version: "2.13.15",
@@ -314,5 +318,150 @@ describe("gemini changelog & fallback", () => {
 
     assert.equal(result.source, "fallback");
     assert.equal(result.changes.length, 1);
+    assert.equal(calledUrls.length, 3);
+  });
+
+  it("falls back to backup 1 (gemini-3.8-flash) when primary returns HTTP 503", async () => {
+    const calledModels = [];
+    const mockFetch = async (url) => {
+      const urlStr = String(url);
+      calledModels.push(urlStr);
+
+      if (urlStr.includes("gemini-3.5-flash-lite")) {
+        return { ok: false, status: 503 };
+      }
+
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      title: "Faster Discovery Feed",
+                      summary: "Browsing movies and shows is now smoother.",
+                      changes: [
+                        {
+                          type: "perf",
+                          title: "Smoother Feed Loading",
+                          description: "Media cards load faster while scrolling.",
+                        },
+                      ],
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      };
+    };
+
+    const result = await generateReleaseNotes({
+      version: "2.13.16",
+      bumpType: "patch",
+      relevantCommits: [
+        {
+          subject: "perf(feed): optimize card rendering",
+          classified: { type: "perf", description: "optimize card rendering" },
+        },
+      ],
+      apiKey: "test-secret-key",
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(result.source, "gemini");
+    assert.equal(result.model, "gemini-3.8-flash");
+    assert.equal(calledModels.length, 2);
+    assert.match(calledModels[0], /gemini-3\.5-flash-lite/);
+    assert.match(calledModels[1], /gemini-3\.8-flash/);
+  });
+
+  it("falls back to backup 2 (gemini-3.1-flash-lite) when primary and backup 1 fail", async () => {
+    const calledModels = [];
+    const mockFetch = async (url) => {
+      const urlStr = String(url);
+      calledModels.push(urlStr);
+
+      if (urlStr.includes("gemini-3.5-flash-lite")) {
+        throw new Error("network timeout");
+      }
+      if (urlStr.includes("gemini-3.8-flash")) {
+        return { ok: false, status: 503 };
+      }
+
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      title: "Watchlist Reliability Update",
+                      summary: "Improved stability when managing your watchlist.",
+                      changes: [
+                        {
+                          type: "fix",
+                          title: "Reliable Watchlist Sync",
+                          description: "Saved items now update consistently across views.",
+                        },
+                      ],
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      };
+    };
+
+    const result = await generateReleaseNotes({
+      version: "2.13.17",
+      bumpType: "patch",
+      relevantCommits: [
+        {
+          subject: "fix(watchlist): sync state after toggle",
+          classified: { type: "fix", description: "sync state after toggle" },
+        },
+      ],
+      apiKey: "test-secret-key",
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(result.source, "gemini");
+    assert.equal(result.model, "gemini-3.1-flash-lite");
+    assert.equal(calledModels.length, 3);
+    assert.match(calledModels[2], /gemini-3\.1-flash-lite/);
+  });
+
+  it("stops retrying immediately on HTTP 401/403 authentication errors", async () => {
+    let callCount = 0;
+    const authFailFetch = async () => {
+      callCount += 1;
+      return { ok: false, status: 401 };
+    };
+
+    const result = await generateReleaseNotes({
+      version: "2.13.18",
+      bumpType: "patch",
+      relevantCommits: [
+        {
+          subject: "fix(auth): handle expired token",
+          classified: { type: "fix", description: "handle expired token" },
+        },
+      ],
+      apiKey: "invalid-key",
+      fetchImpl: authFailFetch,
+    });
+
+    assert.equal(result.source, "fallback");
+    assert.equal(callCount, 1);
   });
 });
