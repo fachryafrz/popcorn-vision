@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "convex": "pnpm dlx convex dev"
+    "convex": "pnpm exec convex dev"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
